@@ -1,0 +1,9 @@
+Audio assets in this folder were synthesized on-box with FFmpeg lavfi
+(sine / anoisesrc) for 小手寫字大冒險 playtest (2026-10-26).
+No third-party samples. Generated waveforms are original to this project;
+free to use with the app. Tooling: FFmpeg (LGPL/GPL) used only as a build tool.
+Files:
+  bgm-menu.mp3       — main menu BGM (user-provided replacement 2026-10-26)
+  bgm-battle.mp3     — battle BGM (user-provided replacement 2026-10-26)
+  sfx-hit.mp3        — hit / impact
+  sfx-write-good.mp3 — write-good cue (「寫得好」)

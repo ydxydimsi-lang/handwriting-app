@@ -1,0 +1,132 @@
+{
+  "hero-blank.png": {
+    "sha256": "af32868172bc1118d1447406b4945234c73a4bfe1aba78bd3e3c18deae359711",
+    "size": [
+      1186,
+      617
+    ]
+  },
+  "foe-blank.png": {
+    "sha256": "6aaa897e1374ca6a5f66a93b4c7bb105def12c626cb015a5e7f54db7f1003188",
+    "size": [
+      1130,
+      448
+    ]
+  },
+  "card-blank.png": {
+    "sha256": "2f7e69df8f0ba5a222390aaf439f23299b65228fe68dcf9e6b2f126a868e1d98",
+    "size": [
+      731,
+      936
+    ]
+  },
+  "parchment-layer.png": {
+    "sha256": "076b371c76d4077f9f5b56517eb8e88188c07a554bbfc13dd8cc8fd7db41336d",
+    "size": [
+      2752,
+      1536
+    ]
+  },
+  "grid-layer.png": {
+    "sha256": "593f16cd7d99088e39a9ac3b039710164c24dc53d5f7fdb3769a3e8c127c8434",
+    "size": [
+      2752,
+      1536
+    ]
+  },
+  "frame-layer.png": {
+    "sha256": "e9a46a344b335795fcefc9e0146066a9d750768a955c3ce5de407ddfad14df66",
+    "size": [
+      2752,
+      1536
+    ]
+  },
+  "heart-hero-full.png": {
+    "sha256": "593cc50da23323422ce3e1a5a89f4846c4d97630f46836e1a67e9391fdff1f3c",
+    "size": [
+      20,
+      19
+    ]
+  },
+  "heart-hero-empty.png": {
+    "sha256": "1a221c8ee9d63556822dfa8dbc39f554794bf3088f7d756ee0898493dbb9af33",
+    "size": [
+      20,
+      19
+    ]
+  },
+  "heart-foe-full.png": {
+    "sha256": "51ef0b28bc257494d5454efebb1b0f9d7cbccfcc71a8bb382bc06daa4808c0e5",
+    "size": [
+      18,
+      15
+    ]
+  },
+  "heart-foe-empty.png": {
+    "sha256": "527f1af180edc731d0ac1ae0ba270fe5bd81d8e00438d6b815c560b4c60eac19",
+    "size": [
+      18,
+      15
+    ]
+  },
+  "v1d-back.png": {
+    "sha256": "4820489c66fbbd2eb05a21da2dd1de1b4e33166fab37aeec1c89de6406795e94",
+    "size": [
+      321,
+      73
+    ]
+  },
+  "v1d-back-pressed.png": {
+    "sha256": "a68f6c8e3705b912c6d7c5506030ba7edc631c573ba0f7d4f2d28e29df9925f6",
+    "size": [
+      321,
+      73
+    ]
+  },
+  "v1d-rewrite.png": {
+    "sha256": "f74d38b7802125a5e2dd2c302231813ec7b8a744e4f33cf12fecd4c3c34c8421",
+    "size": [
+      378,
+      141
+    ]
+  },
+  "v1d-rewrite-pressed.png": {
+    "sha256": "6e45c34d7d98bfb8a9c8b12d19e8c345bc426539b8f2edd581b16c3c8207c561",
+    "size": [
+      378,
+      141
+    ]
+  },
+  "v1d-attack.png": {
+    "sha256": "9aa36cbc1aa168634ea01144393544fee42c55ac9ffa1bdcd6a83aaa9b66e06d",
+    "size": [
+      354,
+      352
+    ]
+  },
+  "v1d-attack-pressed.png": {
+    "sha256": "0b084f25ccd3aaf31c9eb19caa7dea396ed65b623fc0ec09bde108f0f3a38060",
+    "size": [
+      354,
+      352
+    ]
+  },
+  "v1d-hand-left.png": {
+    "sha256": "7011857930bc09715e0c6a12d47c79714d54a398fdab6da58e26fe746829b757",
+    "size": [
+      505,
+      73
+    ]
+  },
+  "v1d-hand-right.png": {
+    "sha256": "5208ff43b2a3aa26e4647d27f13ef49672d7c3e7bd4e3067ff588143044e378a",
+    "size": [
+      505,
+      73
+    ]
+  },
+  "_guards": {
+    "attack_sha256": "687a1494ab5589fea99f25456768865c65d1d624c964f7cb3d97bc85709e31bb",
+    "victory_sha256": "e49cdb9cdccbee8b853eb4854acdf5302505564c2f823dd3bc8335f2dcee1b81"
+  }
+}

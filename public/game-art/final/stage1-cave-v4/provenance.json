@@ -1,0 +1,26 @@
+{
+  "bg-cave.png": {
+    "source": "/workspace/game-art/work/battle-layers-2026-11-23/battle-landscape-layer4-v4-bg-cave-native-2752x1536.png",
+    "sha256": "cc31881fa00f1b8cdcbb7c953ad2a269e9e490d68fe7985ab3bcf6658c1d30af",
+    "size": [
+      2752,
+      1536
+    ]
+  },
+  "otter-back-v1i.png": {
+    "source": "/workspace/game-art/work/battle-layers-2026-11-23/battle-landscape-layer4-v4-char-otter-back-v1i-303x320.png",
+    "sha256": "f951df17f08c520527164e947fda657c11e90943c6da909ca6e3849def242892",
+    "size": [
+      303,
+      320
+    ]
+  },
+  "slime-84.png": {
+    "source": "/workspace/game-art/work/battle-layers-2026-11-23/battle-left-layer4-v1-char-slime-v1g-native.png",
+    "sha256": "51059ebf942e6cf87d12cd44fc7c10eb85907e3f86a284fc6d1280aec89e0170",
+    "size": [
+      205,
+      173
+    ]
+  }
+}

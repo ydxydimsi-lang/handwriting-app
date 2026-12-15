@@ -1,0 +1,112 @@
+{
+  "dst": "/workspace/handwriting-app/public/game-art/final/structure-dojo",
+  "semantic": {
+    "titlePlaque": "ui-titlePlaque.png",
+    "hintScroll": "ui-hintScroll.png",
+    "progressPlaque": "ui-progressPlaque.png",
+    "structureBanner": "ui-structureBanner.png",
+    "btnLevels": "ui-btnLevels.png",
+    "btnSettings": "ui-btnSettings.png",
+    "btnPlain": "ui-btnPlain.png",
+    "btnNext": "ui-btnNext.png",
+    "btnExtra4": "ui-btnExtra4.png",
+    "btnExtra5": "ui-btnExtra5.png",
+    "btnExtra6": "ui-btnExtra6.png"
+  },
+  "left_pieces": [
+    {
+      "file": "ui-left-0.png",
+      "w": 1455,
+      "h": 907,
+      "band": [
+        138,
+        1045
+      ]
+    },
+    {
+      "file": "ui-left-1.png",
+      "w": 1269,
+      "h": 346,
+      "band": [
+        1077,
+        1423
+      ]
+    }
+  ],
+  "right_pieces": [
+    {
+      "file": "ui-btn-0.png",
+      "w": 1142,
+      "h": 165,
+      "band": [
+        173,
+        338
+      ]
+    },
+    {
+      "file": "ui-btn-1.png",
+      "w": 523,
+      "h": 166,
+      "band": [
+        390,
+        556
+      ]
+    },
+    {
+      "file": "ui-btn-2.png",
+      "w": 511,
+      "h": 165,
+      "band": [
+        608,
+        773
+      ]
+    },
+    {
+      "file": "ui-btn-3.png",
+      "w": 511,
+      "h": 165,
+      "band": [
+        825,
+        990
+      ]
+    },
+    {
+      "file": "ui-btn-4.png",
+      "w": 1074,
+      "h": 198,
+      "band": [
+        1011,
+        1209
+      ]
+    },
+    {
+      "file": "ui-btn-5.png",
+      "w": 1040,
+      "h": 164,
+      "band": [
+        1239,
+        1403
+      ]
+    }
+  ],
+  "spriteFrame": {
+    "sheetW": 2720,
+    "sheetH": 1530,
+    "frames": 6
+  },
+  "note": "source-coord crop: sx_i = floor(i*2720/6), fw = floor((i+1)*2720/6)-sx",
+  "scrollFrames": {
+    "v": {
+      "w": 1141,
+      "h": 1233,
+      "left": "scroll-frame-v-left.png",
+      "right": "scroll-frame-v-right.png"
+    },
+    "h": {
+      "w": 1115,
+      "h": 1233,
+      "top": "scroll-frame-h-top.png",
+      "bottom": "scroll-frame-h-bottom.png"
+    }
+  }
+}

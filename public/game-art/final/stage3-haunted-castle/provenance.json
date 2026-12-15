@@ -1,0 +1,12 @@
+{
+  "source": "/workspace/game-art/work/battle-level-bgs-user-l3-2026-12-09/",
+  "source_native": "l3-haunted-castle-native-2752x1536.png",
+  "final_copy": "/workspace/game-art/final/user-backgrounds/haunted-castle-battle-user-v1-native-2752x1536.png",
+  "user_ok": "t352u",
+  "integrated": "2026-12-09",
+  "stage_idx": 5,
+  "scope": "landscape only (width > height); portrait keeps bg-l3.png",
+  "plants_native": { "hero": [470, 1001], "foe": [1083, 527] },
+  "char_display_scale": 1.5,
+  "note": "L3 幽靈古堡 only; does not overwrite L1 cave / L2 ink swamp / v1g / public bg-l3.png / volcano"
+}

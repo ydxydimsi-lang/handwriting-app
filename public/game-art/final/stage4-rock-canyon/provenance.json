@@ -1,0 +1,22 @@
+{
+  "source": "/workspace/game-art/work/battle-level-bgs-user-l4-2026-12-09/",
+  "source_native": "l4-rock-canyon-native-2752x1536.png",
+  "source_native_sha256": "c6b001ec837b5a7cf30219aa175eeb509bb50dc876bf774d23846ba90793f6fe",
+  "final_copy": "/workspace/game-art/final/user-backgrounds/rock-canyon-battle-user-v1-native-2752x1536.png",
+  "user_ok": "t356u 接入埋L4; t358u latest canyon t353ua1, no middle stone stairs",
+  "integrated": "2026-12-09",
+  "stage_idx": 6,
+  "scope": "landscape only (width > height); portrait keeps existing bg-l4.png",
+  "plants_native": {
+    "hero": [
+      470,
+      1001
+    ],
+    "foe": [
+      1083,
+      527
+    ]
+  },
+  "char_display_scale": 1.5,
+  "note": "L4 岩石峽谷 only; native used as-is (no re-fit). Does not overwrite L1 cave / L2 ink swamp / L3 haunted castle / v1g / public bg-l4.png / volcano"
+}

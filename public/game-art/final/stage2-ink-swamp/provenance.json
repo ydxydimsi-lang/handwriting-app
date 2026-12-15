@@ -1,0 +1,8 @@
+{
+  "source": "/workspace/game-art/work/battle-level-bgs-user-l2-2026-12-08/",
+  "user_ok": "t347u",
+  "integrated": "2026-12-08",
+  "plants_native": { "hero": [470, 1001], "foe": [1083, 527] },
+  "char_display_scale": 1.5,
+  "note": "L2 only; does not overwrite L1 cave / v1g / L3–L6"
+}

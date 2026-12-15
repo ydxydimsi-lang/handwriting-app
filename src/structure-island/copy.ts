@@ -1,0 +1,21 @@
+/** 結構島兒童文案：書面專業繁中，只正面，不顯示分數。 */
+export const STRUCTURE_COPY = {
+  islandTitle: '結構島',
+  dojoTitle: '武士切字道場',
+  intro: '看清楚字是怎樣組合的。沿著要分開的地方輕輕一劃。',
+  levelSelect: '選擇關卡',
+  startLevel: '開始',
+  backToLevels: '返回關卡',
+  backToMap: '返回地圖',
+  miss: '再試一次，沿著字的縫分開。',
+  missHint: '再看一看要分開的地方，輕輕一劃。',
+  partial: '還有一處要分開。',
+  complete: '這關完成了，做得很好。',
+  nextChar: '下一個字',
+  adultCorner: '大人設定',
+  adultDojo: '進階道場',
+  adultLockHint: '長按兩秒進入',
+  adultStructures: '選擇結構',
+  adultStart: '開始進階道場',
+  swipeHint: '用手指沿縫隙一刀切開部件！',
+} as const;

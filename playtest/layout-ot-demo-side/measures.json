@@ -1,0 +1,219 @@
+{
+  "768": {
+    "R": {
+      "glyph_css_px": 96,
+      "glyph_rect": {
+        "x": 171,
+        "y": 658.5,
+        "w": 96,
+        "h": 96,
+        "right": 267,
+        "bottom": 754.5
+      },
+      "label_font_px": 12,
+      "board": 320,
+      "board_rect": {
+        "x": 289,
+        "y": 538.3,
+        "w": 320,
+        "h": 320,
+        "right": 609,
+        "bottom": 858.3
+      },
+      "plaque": {
+        "x": 159,
+        "y": 630.1,
+        "w": 120,
+        "h": 136.4,
+        "right": 279,
+        "bottom": 766.5
+      },
+      "glyph_clear_of_lip": {
+        "left": 12,
+        "right": 12,
+        "top": 28.4,
+        "bottom": 12,
+        "ok": true
+      },
+      "plaque_overflow": "visible",
+      "has_inset_red": true,
+      "zero_scroll": true,
+      "demo_left_of_board": true,
+      "demo_right_of_board": false,
+      "hand_stored": null,
+      "row_class": "write-row write-hand-right",
+      "pass": {
+        "glyphGe64": true,
+        "labelGe12": true,
+        "boardGe320": true,
+        "redOk": true,
+        "noOverflowHiddenClip": true,
+        "zeroScroll": true
+      }
+    },
+    "L": {
+      "glyph_css_px": 96,
+      "glyph_rect": {
+        "x": 501,
+        "y": 658.5,
+        "w": 96,
+        "h": 96,
+        "right": 597,
+        "bottom": 754.5
+      },
+      "label_font_px": 12,
+      "board": 320,
+      "board_rect": {
+        "x": 159,
+        "y": 538.3,
+        "w": 320,
+        "h": 320,
+        "right": 479,
+        "bottom": 858.3
+      },
+      "plaque": {
+        "x": 489,
+        "y": 630.1,
+        "w": 120,
+        "h": 136.4,
+        "right": 609,
+        "bottom": 766.5
+      },
+      "glyph_clear_of_lip": {
+        "left": 12,
+        "right": 12,
+        "top": 28.4,
+        "bottom": 12,
+        "ok": true
+      },
+      "plaque_overflow": "visible",
+      "has_inset_red": true,
+      "zero_scroll": true,
+      "demo_left_of_board": false,
+      "demo_right_of_board": true,
+      "hand_stored": "left",
+      "row_class": "write-row write-hand-left",
+      "pass": {
+        "glyphGe64": true,
+        "labelGe12": true,
+        "boardGe320": true,
+        "redOk": true,
+        "noOverflowHiddenClip": true,
+        "zeroScroll": true
+      }
+    }
+  },
+  "1024": {
+    "R": {
+      "glyph_css_px": 96,
+      "glyph_rect": {
+        "x": 496,
+        "y": 322.3,
+        "w": 96,
+        "h": 96,
+        "right": 592,
+        "bottom": 418.3
+      },
+      "label_font_px": 12,
+      "board": 320,
+      "board_rect": {
+        "x": 608.7,
+        "y": 202.2,
+        "w": 320,
+        "h": 320,
+        "right": 928.7,
+        "bottom": 522.2
+      },
+      "plaque": {
+        "x": 489.3,
+        "y": 294,
+        "w": 109.4,
+        "h": 136.4,
+        "right": 598.7,
+        "bottom": 430.3
+      },
+      "glyph_clear_of_lip": {
+        "left": 6.7,
+        "right": 6.7,
+        "top": 28.3,
+        "bottom": 12,
+        "ok": true
+      },
+      "plaque_overflow": "visible",
+      "has_inset_red": true,
+      "zero_scroll": true,
+      "demo_left_of_board": true,
+      "demo_right_of_board": false,
+      "hand_stored": null,
+      "row_class": "write-row write-hand-right",
+      "pass": {
+        "glyphGe64": true,
+        "labelGe12": true,
+        "boardGe320": true,
+        "redOk": true,
+        "noOverflowHiddenClip": true,
+        "zeroScroll": true
+      }
+    },
+    "L": {
+      "glyph_css_px": 96,
+      "glyph_rect": {
+        "x": 826,
+        "y": 322.3,
+        "w": 96,
+        "h": 96,
+        "right": 922,
+        "bottom": 418.3
+      },
+      "label_font_px": 12,
+      "board": 320,
+      "board_rect": {
+        "x": 489.3,
+        "y": 202.2,
+        "w": 320,
+        "h": 320,
+        "right": 809.3,
+        "bottom": 522.2
+      },
+      "plaque": {
+        "x": 819.3,
+        "y": 294,
+        "w": 109.4,
+        "h": 136.4,
+        "right": 928.7,
+        "bottom": 430.3
+      },
+      "glyph_clear_of_lip": {
+        "left": 6.7,
+        "right": 6.7,
+        "top": 28.3,
+        "bottom": 12,
+        "ok": true
+      },
+      "plaque_overflow": "visible",
+      "has_inset_red": true,
+      "zero_scroll": true,
+      "demo_left_of_board": false,
+      "demo_right_of_board": true,
+      "hand_stored": "left",
+      "row_class": "write-row write-hand-left",
+      "pass": {
+        "glyphGe64": true,
+        "labelGe12": true,
+        "boardGe320": true,
+        "redOk": true,
+        "noOverflowHiddenClip": true,
+        "zeroScroll": true
+      }
+    }
+  },
+  "wrong_toast": {
+    "toastSeen": true,
+    "toastText": "再試一次",
+    "className": "soft-toast soft-toast-write-center",
+    "centeredOnBoard": true,
+    "fbEmpty": true,
+    "fbDisplay": "none",
+    "hasRed": true
+  }
+}

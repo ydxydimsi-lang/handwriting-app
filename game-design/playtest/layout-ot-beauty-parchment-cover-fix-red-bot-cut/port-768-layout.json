@@ -1,0 +1,30 @@
+{
+  "board": {
+    "x": 289,
+    "y": 526.71875,
+    "w": 320,
+    "h": 320,
+    "b": 846.71875,
+    "r": 609
+  },
+  "frame": {
+    "x": 0,
+    "y": 416.390625,
+    "w": 768,
+    "h": 607.59375,
+    "b": 1023.984375
+  },
+  "tray": {
+    "y": 854.71875,
+    "h": 130.375,
+    "b": 985.09375
+  },
+  "stackFlex": "0 0 auto",
+  "stackOverflow": "visible",
+  "stackH": 324,
+  "afterZ": "8",
+  "pad": "106.329px 46.08px 48.6075px",
+  "shadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+  "boardTrayGap": 8,
+  "clippedByStack": 0
+}

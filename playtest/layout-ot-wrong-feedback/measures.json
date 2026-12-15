@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "toastSeen393": true,
+    "toastSeen768": true,
+    "toastText393": "再試一次",
+    "toastCentered393": true,
+    "feedbackEmptyDuringToast393": true,
+    "feedbackDisplayDuringToast393": "none",
+    "noToastAfterDismiss393": true,
+    "feedbackEmptyAfter393": true,
+    "hasInsetRed393": true,
+    "zeroScroll393": true,
+    "toastText768": "再試一次"
+  },
+  "results": {
+    "393": {
+      "empty": {
+        "label": "393-empty",
+        "vw": 393,
+        "vh": 852,
+        "zeroScroll": true,
+        "board": {
+          "x": 77.7,
+          "y": 433.2,
+          "w": 280,
+          "h": 280,
+          "b": 713.2,
+          "r": 357.7
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 15.7,
+          "y": 431.2,
+          "w": 361.6,
+          "h": 282,
+          "b": 713.2,
+          "r": 377.3
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": null,
+        "plaque": null,
+        "tray": {
+          "x": 15.7,
+          "y": 721,
+          "w": 361.6,
+          "h": 126,
+          "b": 847,
+          "r": 377.3
+        }
+      },
+      "toast": {
+        "label": "393-toast",
+        "vw": 393,
+        "vh": 852,
+        "zeroScroll": true,
+        "board": {
+          "x": 77.7,
+          "y": 433.2,
+          "w": 280,
+          "h": 280,
+          "b": 713.2,
+          "r": 357.7
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 15.7,
+          "y": 431.2,
+          "w": 361.6,
+          "h": 282,
+          "b": 713.2,
+          "r": 377.3
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": {
+          "text": "再試一次",
+          "className": "soft-toast soft-toast-write-center",
+          "display": "block",
+          "rect": {
+            "x": 140.5,
+            "y": 555.2,
+            "w": 112,
+            "h": 50,
+            "b": 605.2,
+            "r": 252.5
+          },
+          "centeredOnBoard": true
+        },
+        "plaque": null,
+        "tray": {
+          "x": 15.7,
+          "y": 721,
+          "w": 361.6,
+          "h": 126,
+          "b": 847,
+          "r": 377.3
+        }
+      },
+      "after": {
+        "label": "393-after-dismiss",
+        "vw": 393,
+        "vh": 852,
+        "zeroScroll": true,
+        "board": {
+          "x": 77.7,
+          "y": 433.2,
+          "w": 280,
+          "h": 280,
+          "b": 713.2,
+          "r": 357.7
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 15.7,
+          "y": 431.2,
+          "w": 361.6,
+          "h": 282,
+          "b": 713.2,
+          "r": 377.3
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": null,
+        "plaque": null,
+        "tray": {
+          "x": 15.7,
+          "y": 721,
+          "w": 361.6,
+          "h": 126,
+          "b": 847,
+          "r": 377.3
+        }
+      },
+      "toastSeen": true
+    },
+    "768": {
+      "empty": {
+        "label": "768-empty",
+        "vw": 768,
+        "vh": 1024,
+        "zeroScroll": true,
+        "board": {
+          "x": 282,
+          "y": 513.6,
+          "w": 320,
+          "h": 320,
+          "b": 833.6,
+          "r": 602
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 38.4,
+          "y": 513.6,
+          "w": 691.2,
+          "h": 320,
+          "b": 833.6,
+          "r": 729.6
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": null,
+        "plaque": null,
+        "tray": {
+          "x": 174,
+          "y": 845,
+          "w": 420,
+          "h": 130.4,
+          "b": 975.4,
+          "r": 594
+        }
+      },
+      "toast": {
+        "label": "768-toast",
+        "vw": 768,
+        "vh": 1024,
+        "zeroScroll": true,
+        "board": {
+          "x": 282,
+          "y": 513.6,
+          "w": 320,
+          "h": 320,
+          "b": 833.6,
+          "r": 602
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 38.4,
+          "y": 513.6,
+          "w": 691.2,
+          "h": 320,
+          "b": 833.6,
+          "r": 729.6
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": {
+          "text": "再試一次",
+          "className": "soft-toast soft-toast-write-center",
+          "display": "block",
+          "rect": {
+            "x": 328,
+            "y": 656.6,
+            "w": 112,
+            "h": 50,
+            "b": 706.6,
+            "r": 440
+          },
+          "centeredOnBoard": true
+        },
+        "plaque": null,
+        "tray": {
+          "x": 174,
+          "y": 845,
+          "w": 420,
+          "h": 130.4,
+          "b": 975.4,
+          "r": 594
+        }
+      },
+      "after": {
+        "label": "768-after-dismiss",
+        "vw": 768,
+        "vh": 1024,
+        "zeroScroll": true,
+        "board": {
+          "x": 282,
+          "y": 513.6,
+          "w": 320,
+          "h": 320,
+          "b": 833.6,
+          "r": 602
+        },
+        "boardShadow": "rgb(196, 60, 60) 0px 0px 0px 3px inset, rgba(42, 26, 16, 0.25) 0px 4px 10px 0px",
+        "hasInsetRed": true,
+        "stack": {
+          "x": 38.4,
+          "y": 513.6,
+          "w": 691.2,
+          "h": 320,
+          "b": 833.6,
+          "r": 729.6
+        },
+        "feedback": {
+          "text": "",
+          "empty": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "b": 0,
+            "r": 0
+          }
+        },
+        "toast": null,
+        "plaque": null,
+        "tray": {
+          "x": 174,
+          "y": 845,
+          "w": 420,
+          "h": 130.4,
+          "b": 975.4,
+          "r": 594
+        }
+      },
+      "toastSeen": true
+    }
+  }
+}

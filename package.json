@@ -1,0 +1,52 @@
+{
+  "name": "vite-react-typescript-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "tsx tests/scoring.test.ts && tsx tests/rules.test.ts && tsx tests/monsterHearts.test.ts && tsx tests/clinicBoss.test.ts && tsx tests/progression.test.ts && tsx tests/saveData.test.ts && tsx tests/decorAnchors.test.ts && tsx tests/hkStrokeOrder.test.ts && tsx tests/diagnostics.test.ts && tsx tests/uiGuards.test.ts && tsx tests/otDifficulty.test.ts && tsx tests/records.test.ts && tsx tests/round5.test.ts && tsx tests/round6.test.ts && tsx tests/preplayTip.test.ts && tsx tests/p1Shell.test.ts && tsx tests/batchA.test.ts && tsx tests/structureFilter.test.ts && tsx tests/worldMap.test.ts && tsx tests/structureIsland.test.ts && tsx --tsconfig tsconfig.app.json tests/mapToolbar.test.ts && tsx tests/mapHeightFill.test.ts && tsx tests/inkToolbarIntegration.test.ts && npm run test:stage-one && tsx --tsconfig tsconfig.app.json tests/inkLandingOverlay.test.ts && tsx --tsconfig tsconfig.app.json tests/heroBacks.test.tsx && npm run test:battle-ui-v2 && npm run test:entry-screen && npm run test:partner-select",
+    "test:browser": "node scripts/regression-battle.mjs",
+    "test:hk-strict": "HK_STROKE_STRICT=1 tsx tests/hkStrokeOrder.test.ts",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "art:placeholder": "python3 scripts/make-placeholder-art.py",
+    "art:final": "tsx scripts/sync-final-art.ts",
+    "art:list": "tsx scripts/list-art.ts",
+    "screenshots:progression": "node scripts/screenshots-progression.mjs",
+    "decor:sheet": "node scripts/decor-sheet.mjs",
+    "test:ink-toolbar": "tsx tests/inkToolbarIntegration.test.ts && tsx --tsconfig tsconfig.app.json tests/mapToolbar.test.ts && tsx tests/worldMap.test.ts && tsx tests/structureIsland.test.ts && tsx tests/mapHeightFill.test.ts",
+    "test:stage-one": "tsx --tsconfig tsconfig.app.json tests/stageOneScene.test.tsx",
+    "test:ink-overlay": "tsx --tsconfig tsconfig.app.json tests/inkLandingOverlay.test.ts && tsx tests/mapHeightFill.test.ts && tsx tests/worldMap.test.ts && tsx tests/structureIsland.test.ts",
+    "test:hero-backs": "tsx --tsconfig tsconfig.app.json tests/heroBacks.test.tsx && tsx --tsconfig tsconfig.app.json tests/stageOneScene.test.tsx",
+    "test:battle-ui-v2": "tsx --tsconfig tsconfig.app.json tests/battleUiV2.test.tsx",
+    "test:entry-screen": "tsx --tsconfig tsconfig.app.json tests/entryScreen.test.tsx && tsx tests/p1Shell.test.ts",
+    "test:partner-select": "tsx --tsconfig tsconfig.app.json tests/partnerSelect.test.tsx && tsx tests/p1Shell.test.ts && tsx --tsconfig tsconfig.app.json tests/entryScreen.test.tsx",
+    "test:chrome-buttons": "tsx --tsconfig tsconfig.app.json tests/chromeButtonsWood.test.tsx",
+    "test:hit-fx": "tsx tests/hitFxAim.test.ts && tsx tests/rules.test.ts"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "perfect-freehand": "^1.2.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "fake-indexeddb": "^6.2.5",
+    "hanzi-writer-data": "^2.0.1",
+    "oxlint": "^1.85.0",
+    "playwright-core": "^1.63.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

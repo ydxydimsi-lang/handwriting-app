@@ -1,0 +1,296 @@
+{
+  "package_id": "map-toolbar-buttons-v2",
+  "title": "World-map toolbar buttons (v2): 商店 / 圖鑑 / 家長專區",
+  "approved": "2026-11-23",
+  "status": "Approved art for game integration. Byte-for-byte copy of the approved v2 preview; no redesign, no visual changes, no baked pressed/disabled states.",
+  "approval_note": "User accepted the v2 preview (「Very good」 / use this version). Packaged without retouching.",
+  "states": {
+    "supplied": [
+      "normal"
+    ],
+    "not_supplied": [
+      "pressed",
+      "disabled",
+      "hover"
+    ],
+    "note": "Only the default/normal faces are in this package. Do not invent or bake pressed/disabled art by darkening, tinting, or recolouring these PNGs. If those states are needed later, request new art."
+  },
+  "naming": {
+    "ids": [
+      "shop",
+      "bestiary",
+      "parent"
+    ],
+    "labels_zh": {
+      "shop": "商店",
+      "bestiary": "圖鑑",
+      "parent": "家長專區"
+    },
+    "labels_not_in_png": true,
+    "label_font_recommendation": "Noto Sans CJK TC Bold or the app's existing Traditional Chinese UI font, rendered in the client, not composited into the button PNG."
+  },
+  "provenance": {
+    "generator": "GenerateImage, 1:1 aspect",
+    "generation_format": "JPEG",
+    "generation_size": [
+      1024,
+      1024
+    ],
+    "generation_note": "1024×1024 JPEG is the actual 1:1 size returned by the image tool. These JPEGs are not pixel-perfect pixel-art grids. A earlier 16:9 1280×720 contact sheet was discarded as too soft/small per button and is not in this package.",
+    "source_jpeg": "source/btn-<id>-gen-1x1.jpg — original tool output",
+    "source_png_decode": "source/btn-<id>-gen-1x1.png — lossless PNG decode of that JPEG (RGB 1024×1024), used for extraction",
+    "extract": "extract/btn-<id>-square.png — chroma-keyed, hard-alpha tight square crop. Actual sizes differ because each button was generated separately: shop 546×546, bestiary 627×627, parent 614×614.",
+    "master_384": "native/btn-<id>.png — common 384×384 RGBA working masters. Box-downsampled from the extract squares, then hard-alpha cleaned. These are NOT the original generation size or a native pixel grid from the model.",
+    "display_64": "display/btn-<id>@64.png — 64×64 RGBA, box-downsampled from the 384 masters (exactly 6×)."
+  },
+  "layout": {
+    "button_face_css_px": 64,
+    "label_css_px": 16,
+    "bar_total_css_px": 88,
+    "suggested_bar_stack": "≈3px top pad + 64px face + ≈3px gap + 16–18px Traditional Chinese label, within 88px total",
+    "do_not_enlarge_bar": true,
+    "recommended_touch_target_css_px": 44,
+    "touch_note": "The 64×64 face already exceeds a 44px minimum touch target. The hit area may extend to include the label. Do not enlarge the 88px bar to create a larger control."
+  },
+  "scale": {
+    "intended_display": "Show the face at 64 CSS px.",
+    "preferred_asset": "display/btn-<id>@64.png at 1:1 CSS pixels, or scale native/btn-<id>.png (384) down with area/box (not nearest-neighbor upscale from 64).",
+    "do_not": "Do not use v1 32px icons. Do not nearest-neighbor upscale the 64px PNG. Do not treat 384 as the original generation size."
+  },
+  "qc": {
+    "changed_for_packaging": false,
+    "alpha": "RGBA masters, extracts, and 64px displays have hard alpha only (0 or 255). Corners of the rounded squares are transparent; mid-edges are opaque. No #FF00FF magenta. No near-white silhouette fringe.",
+    "fringe_note": "A strict green-vs-red/blue edge scan found a few very dark olive pixels on high-res silhouettes (extract: shop 2, bestiary 2, parent 1; 384 masters: shop 1, bestiary 2, parent 23 along the top edge). These are not neon chroma green and were already in the approved art. The intended 64px displays have 0 such hits and 0 white fringe. Left unchanged because this package is the approved artwork with no visual retouch.",
+    "preview": "preview/preview-row.png is the approved 1400×774 opaque review sheet (large 384 view + actual 64px + labels)."
+  },
+  "buttons": {
+    "shop": {
+      "id": "shop",
+      "label_zh": "商店",
+      "label_en": "Shop",
+      "generation_jpeg": {
+        "file": "source/btn-shop-gen-1x1.jpg",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "JPEG",
+        "bytes": 197527,
+        "sha256": "3d5737cf210984cfbec37cbf7c3d9997f3aca7cda1ef7afa9b750c4203773b81"
+      },
+      "generation_png_decode": {
+        "file": "source/btn-shop-gen-1x1.png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 692160,
+        "sha256": "1533a730dc4e80744cdbd7d016fb386a6a9ab7c3a410370e94e7a775798b02cc"
+      },
+      "extract_square": {
+        "file": "extract/btn-shop-square.png",
+        "width": 546,
+        "height": 546,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 438914,
+        "sha256": "752f07b14d0fadad03a06438f86578cc8eb18250447be5d4c69ee9ca49f02742"
+      },
+      "master_384": {
+        "file": "native/btn-shop.png",
+        "width": 384,
+        "height": 384,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 235120,
+        "sha256": "ecccf48c30035e8c7890f47ac4d9055a7e0aee4af1c78508aa444f5a4efb5fec"
+      },
+      "display_64": {
+        "file": "display/btn-shop@64.png",
+        "width": 64,
+        "height": 64,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 9056,
+        "sha256": "1087b41a27e84529a7c298892614e22f34c9d38cbd1e8866f22781187f6a813b"
+      },
+      "icon": "Market stall with red-and-cream striped awning, gold coin and green apple on the counter."
+    },
+    "bestiary": {
+      "id": "bestiary",
+      "label_zh": "圖鑑",
+      "label_en": "Bestiary",
+      "generation_jpeg": {
+        "file": "source/btn-bestiary-gen-1x1.jpg",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "JPEG",
+        "bytes": 220879,
+        "sha256": "0b78f4c323cd3e570e547d286f84619b38d0687507012fd3e7bb70daddea76ce"
+      },
+      "generation_png_decode": {
+        "file": "source/btn-bestiary-gen-1x1.png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 780837,
+        "sha256": "a2d1632bf83dc41dd17faeb1d09f65ee71876971bb626f1476ea6ba381bfacae"
+      },
+      "extract_square": {
+        "file": "extract/btn-bestiary-square.png",
+        "width": 627,
+        "height": 627,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 583185,
+        "sha256": "8147e815b0da6f60fb25137268878263813fd722c8bb96ae4ff87701256c7cb4"
+      },
+      "master_384": {
+        "file": "native/btn-bestiary.png",
+        "width": 384,
+        "height": 384,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 242887,
+        "sha256": "899d23ca12ffbe6da77d046b3b31d6071ad975f9afe8094963c384d5ff198a6a"
+      },
+      "display_64": {
+        "file": "display/btn-bestiary@64.png",
+        "width": 64,
+        "height": 64,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 9516,
+        "sha256": "6f21052dd9ba899d5b75e5c25e40d364a4f8210370a43b49e97d6dce8583620c"
+      },
+      "icon": "Open illustrated book with a green sprout creature on the left page, text lines and a heart on the right, red bookmark."
+    },
+    "parent": {
+      "id": "parent",
+      "label_zh": "家長專區",
+      "label_en": "Parent zone",
+      "generation_jpeg": {
+        "file": "source/btn-parent-gen-1x1.jpg",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "JPEG",
+        "bytes": 223560,
+        "sha256": "6cbb023769ffe0e0700c3ac63df3c1905c451d6ed040ed1396d376c94cdbec29"
+      },
+      "generation_png_decode": {
+        "file": "source/btn-parent-gen-1x1.png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "format": "PNG",
+        "bytes": 772135,
+        "sha256": "59661b7767f627ba39b9542bc6f99ff4553cfc8c55ce8097a40743321315d4cb"
+      },
+      "extract_square": {
+        "file": "extract/btn-parent-square.png",
+        "width": 614,
+        "height": 614,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 565609,
+        "sha256": "c360dec9c033ad1891af72277571fb7779c42699d1ffe21aae18cce50957fc20"
+      },
+      "master_384": {
+        "file": "native/btn-parent.png",
+        "width": 384,
+        "height": 384,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 245217,
+        "sha256": "b9e4ae6c36e758d571362a00945d7e1979f32e97a6e26d052c65a54e68763246"
+      },
+      "display_64": {
+        "file": "display/btn-parent@64.png",
+        "width": 64,
+        "height": 64,
+        "mode": "RGBA",
+        "format": "PNG",
+        "bytes": 10051,
+        "sha256": "d507e28aedb9f9d69db33bb88f4004ef72c93011a0b2091d0286aa0a97f6a0f6"
+      },
+      "icon": "Gold-rimmed shield with two clearly separated figures: a larger adult and a smaller child."
+    }
+  },
+  "preview": {
+    "file": "preview/preview-row.png",
+    "width": 1400,
+    "height": 774,
+    "mode": "RGB",
+    "format": "PNG",
+    "bytes": 757777,
+    "sha256": "cdb0aee52f9c1c65f48e3b08745a2516924c580b72dba3e638fbd976649ff98c"
+  },
+  "file_list": [
+    {
+      "file": "display/btn-bestiary@64.png",
+      "sha256": "6f21052dd9ba899d5b75e5c25e40d364a4f8210370a43b49e97d6dce8583620c"
+    },
+    {
+      "file": "display/btn-parent@64.png",
+      "sha256": "d507e28aedb9f9d69db33bb88f4004ef72c93011a0b2091d0286aa0a97f6a0f6"
+    },
+    {
+      "file": "display/btn-shop@64.png",
+      "sha256": "1087b41a27e84529a7c298892614e22f34c9d38cbd1e8866f22781187f6a813b"
+    },
+    {
+      "file": "extract/btn-bestiary-square.png",
+      "sha256": "8147e815b0da6f60fb25137268878263813fd722c8bb96ae4ff87701256c7cb4"
+    },
+    {
+      "file": "extract/btn-parent-square.png",
+      "sha256": "c360dec9c033ad1891af72277571fb7779c42699d1ffe21aae18cce50957fc20"
+    },
+    {
+      "file": "extract/btn-shop-square.png",
+      "sha256": "752f07b14d0fadad03a06438f86578cc8eb18250447be5d4c69ee9ca49f02742"
+    },
+    {
+      "file": "native/btn-bestiary.png",
+      "sha256": "899d23ca12ffbe6da77d046b3b31d6071ad975f9afe8094963c384d5ff198a6a"
+    },
+    {
+      "file": "native/btn-parent.png",
+      "sha256": "b9e4ae6c36e758d571362a00945d7e1979f32e97a6e26d052c65a54e68763246"
+    },
+    {
+      "file": "native/btn-shop.png",
+      "sha256": "ecccf48c30035e8c7890f47ac4d9055a7e0aee4af1c78508aa444f5a4efb5fec"
+    },
+    {
+      "file": "preview/preview-row.png",
+      "sha256": "cdb0aee52f9c1c65f48e3b08745a2516924c580b72dba3e638fbd976649ff98c"
+    },
+    {
+      "file": "source/btn-bestiary-gen-1x1.jpg",
+      "sha256": "0b78f4c323cd3e570e547d286f84619b38d0687507012fd3e7bb70daddea76ce"
+    },
+    {
+      "file": "source/btn-bestiary-gen-1x1.png",
+      "sha256": "a2d1632bf83dc41dd17faeb1d09f65ee71876971bb626f1476ea6ba381bfacae"
+    },
+    {
+      "file": "source/btn-parent-gen-1x1.jpg",
+      "sha256": "6cbb023769ffe0e0700c3ac63df3c1905c451d6ed040ed1396d376c94cdbec29"
+    },
+    {
+      "file": "source/btn-parent-gen-1x1.png",
+      "sha256": "59661b7767f627ba39b9542bc6f99ff4553cfc8c55ce8097a40743321315d4cb"
+    },
+    {
+      "file": "source/btn-shop-gen-1x1.jpg",
+      "sha256": "3d5737cf210984cfbec37cbf7c3d9997f3aca7cda1ef7afa9b750c4203773b81"
+    },
+    {
+      "file": "source/btn-shop-gen-1x1.png",
+      "sha256": "1533a730dc4e80744cdbd7d016fb386a6a9ab7c3a410370e94e7a775798b02cc"
+    }
+  ]
+}

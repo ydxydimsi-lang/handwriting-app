@@ -1,0 +1,24 @@
+{
+  "user_ok": "t347u",
+  "note": "User declared this L2 background OK and asked to integrate. Source 2694x1504 fitted to 2752x1536. Plant points locked L1 coords; user accepted.",
+  "plants_native": {
+    "hero": [
+      470,
+      1001
+    ],
+    "foe": [
+      1083,
+      527
+    ]
+  },
+  "char_display_scale": 1.5,
+  "source_size": [
+    2694,
+    1504
+  ],
+  "do_not_overwrite": [
+    "L1 cave",
+    "v1g",
+    "writing panel extract"
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "style": "matches battle-ui-concept.jpg (dark-brown 1px outline, flat bright fills, top highlight)",
+  "upscale": 4,
+  "files": [
+    {
+      "filename": "coin.png",
+      "purpose": "gold coin icon (static)",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "frame_size": [
+        16,
+        16
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "coin@4x.png",
+      "purpose": "gold coin icon (static) (4x nearest)",
+      "width": 64,
+      "height": 64,
+      "frames": 1,
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "coin-spin-sheet.png",
+      "purpose": "coin spin, 6 frames horizontal, loop",
+      "width": 96,
+      "height": 16,
+      "frames": 6,
+      "frame_size": [
+        16,
+        16
+      ],
+      "frame_duration_ms": 100
+    },
+    {
+      "filename": "coin-spin-sheet@4x.png",
+      "purpose": "coin spin, 6 frames horizontal, loop (4x nearest)",
+      "width": 384,
+      "height": 64,
+      "frames": 6,
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_duration_ms": 100
+    },
+    {
+      "filename": "xp-icon.png",
+      "purpose": "XP star icon",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "frame_size": [
+        16,
+        16
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "xp-icon@4x.png",
+      "purpose": "XP star icon (4x nearest)",
+      "width": 64,
+      "height": 64,
+      "frames": 1,
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "xp-bar-frame.png",
+      "purpose": "XP bar empty frame/track; stretch middle horizontally",
+      "width": 64,
+      "height": 10,
+      "frames": 1,
+      "frame_size": [
+        64,
+        10
+      ],
+      "frame_duration_ms": null,
+      "nine_slice": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "nine_slice_order": "left,top,right,bottom"
+    },
+    {
+      "filename": "xp-bar-frame@4x.png",
+      "purpose": "XP bar empty frame/track; stretch middle horizontally (4x nearest)",
+      "width": 256,
+      "height": 40,
+      "frames": 1,
+      "frame_size": [
+        256,
+        40
+      ],
+      "frame_duration_ms": null,
+      "nine_slice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "nine_slice_order": "left,top,right,bottom"
+    },
+    {
+      "filename": "xp-bar-fill.png",
+      "purpose": "XP bar fill; draw at offset (1,1) inside frame, width = pct*(frameW-2); horizontally stretchable",
+      "width": 62,
+      "height": 8,
+      "frames": 1,
+      "frame_size": [
+        62,
+        8
+      ],
+      "frame_duration_ms": null,
+      "nine_slice": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "nine_slice_order": "left,top,right,bottom",
+      "fill_offset_in_frame": [
+        1,
+        1
+      ]
+    },
+    {
+      "filename": "xp-bar-fill@4x.png",
+      "purpose": "XP bar fill; draw at offset (1,1) inside frame, width = pct*(frameW-2); horizontally stretchable (4x nearest)",
+      "width": 248,
+      "height": 32,
+      "frames": 1,
+      "frame_size": [
+        248,
+        32
+      ],
+      "frame_duration_ms": null,
+      "nine_slice": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "nine_slice_order": "left,top,right,bottom",
+      "fill_offset_in_frame": [
+        1,
+        1
+      ]
+    },
+    {
+      "filename": "write-panel-fill.png",
+      "purpose": "torn parchment fill under write-panel-frame; canvas matched to frame; underlaps rim; alpha-cleaned 2026-10-27",
+      "width": 400,
+      "height": 181,
+      "frames": 1,
+      "frame_size": [
+        400,
+        181
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "write-panel-fill@4x.png",
+      "purpose": "torn parchment fill under write-panel-frame (4x); underlaps rim; alpha-cleaned 2026-10-27",
+      "width": 1280,
+      "height": 580,
+      "frames": 1,
+      "frame_size": [
+        1280,
+        580
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "write-panel-frame.png",
+      "purpose": "wood/metal write panel frame with transparent aperture; alpha fringe cleaned 2026-10-27",
+      "width": 400,
+      "height": 181,
+      "frames": 1,
+      "frame_size": [
+        400,
+        181
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "write-panel-frame@4x.png",
+      "purpose": "wood/metal write panel frame (4x); alpha fringe cleaned 2026-10-27",
+      "width": 1280,
+      "height": 580,
+      "frames": 1,
+      "frame_size": [
+        1280,
+        580
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "write-btn-tray.png",
+      "purpose": "bottom button tray with recess well for erase+attack; v3 widen 2026-10-27",
+      "width": 240,
+      "height": 74,
+      "frames": 1,
+      "frame_size": [
+        240,
+        74
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "write-btn-tray@4x.png",
+      "purpose": "bottom button tray (4x); recess fits two equal 400x152 buttons",
+      "width": 960,
+      "height": 298,
+      "frames": 1,
+      "frame_size": [
+        960,
+        298
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "btn-erase.png",
+      "purpose": "blank gold erase/rewrite button (no glyphs); equal size to attack",
+      "width": 100,
+      "height": 38,
+      "frames": 1,
+      "frame_size": [
+        100,
+        38
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "btn-erase@4x.png",
+      "purpose": "blank gold erase/rewrite button (4x); 400x152 equal to attack",
+      "width": 400,
+      "height": 152,
+      "frames": 1,
+      "frame_size": [
+        400,
+        152
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "btn-attack.png",
+      "purpose": "blank red attack button (no glyphs); equal width to erase",
+      "width": 100,
+      "height": 38,
+      "frames": 1,
+      "frame_size": [
+        100,
+        38
+      ],
+      "frame_duration_ms": null
+    },
+    {
+      "filename": "btn-attack@4x.png",
+      "purpose": "blank red attack button (4x); 400x152 equal to erase",
+      "width": 400,
+      "height": 152,
+      "frames": 1,
+      "frame_size": [
+        400,
+        152
+      ],
+      "frame_duration_ms": null
+    }
+  ],
+  "usage": {
+    "xp_bar": "draw xp-bar-frame stretched to width W (9-slice 2/2/2/2 native, x4 for @4x), then xp-bar-fill at (1,1) [x4: (4,4)] with width round(pct*(W-2)) and height H-2; skip fill when width<1",
+    "coin_spin": "6 frames of 16x16, 100 ms each, loop; frames 4-5 are the back side"
+  },
+  "orient_toggle": {
+    "style": "soft-teal rounded button, dark-brown 1px outline, device silhouette with screen shine",
+    "native_size": [
+      28,
+      28
+    ],
+    "upscale": 4,
+    "labels_zh": {
+      "portrait": "直",
+      "landscape": "橫"
+    },
+    "placement": "Place discreetly at the **top-left of the battle panel** (small margin inside the battle safe box), with ≥24px safe inset from the screen edge; tablet only — hide on phone. Keeps clear of HP hearts (above fighters mid-height), stage title (centre-top), monster/HP bar (right), and the writing slate.",
+    "files": [
+      {
+        "filename": "btn-orient-portrait.png",
+        "purpose": "orientation toggle: portrait/直版 (tall tablet glyph); discreet secondary",
+        "width": 28,
+        "height": 28,
+        "frames": 1,
+        "frame_size": [
+          28,
+          28
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-portrait@4x.png",
+        "purpose": "orientation toggle: portrait/直版 (tall tablet glyph); discreet secondary (4x nearest)",
+        "width": 112,
+        "height": 112,
+        "frames": 1,
+        "frame_size": [
+          112,
+          112
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-landscape.png",
+        "purpose": "orientation toggle: landscape/橫版 (wide tablet glyph); discreet secondary",
+        "width": 28,
+        "height": 28,
+        "frames": 1,
+        "frame_size": [
+          28,
+          28
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-landscape@4x.png",
+        "purpose": "orientation toggle: landscape/橫版 (wide tablet glyph); discreet secondary (4x nearest)",
+        "width": 112,
+        "height": 112,
+        "frames": 1,
+        "frame_size": [
+          112,
+          112
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-portrait-pressed.png",
+        "purpose": "portrait orient button pressed/dim tap state",
+        "width": 28,
+        "height": 28,
+        "frames": 1,
+        "frame_size": [
+          28,
+          28
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-portrait-pressed@4x.png",
+        "purpose": "portrait orient button pressed/dim tap state (4x nearest)",
+        "width": 112,
+        "height": 112,
+        "frames": 1,
+        "frame_size": [
+          112,
+          112
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-landscape-pressed.png",
+        "purpose": "landscape orient button pressed/dim tap state",
+        "width": 28,
+        "height": 28,
+        "frames": 1,
+        "frame_size": [
+          28,
+          28
+        ],
+        "frame_duration_ms": null
+      },
+      {
+        "filename": "btn-orient-landscape-pressed@4x.png",
+        "purpose": "landscape orient button pressed/dim tap state (4x nearest)",
+        "width": 112,
+        "height": 112,
+        "frames": 1,
+        "frame_size": [
+          112,
+          112
+        ],
+        "frame_duration_ms": null
+      }
+    ]
+  },
+  "write_panel": {
+    "style": "battle writing panel — wood/metal ornate frame over torn parchment fill; center hole transparent on frame",
+    "status": "SHIPPED 2026-10-27 Asia/Hong_Kong (TL rope/crystal alpha clean; art pass; no app code)",
+    "sources": {
+      "frame": "preview/ui-write-panel-frame-v2.png (+ @4x); ref approved/refs/ui-write-panel-frame-ai-v2.jpg",
+      "fill": "preview/ui-write-panel-fill-gutterfix.png (+ @4x); rebuilt from torn-v3 texture; archive approved/refs/ui-write-panel-fill-pre-gutterfix-20261027-105347*.png; ref approved/refs/ui-write-panel-fill-torn-ai-v3.jpg"
+    },
+    "usage": "draw write-panel-fill under write-panel-frame at SAME size/position (both 400×181 / 1280×580). Fill parchment opaque covers frame hole and underlaps wood ~16–24px @4x; torn jagged edge near inner lip; outer corners alpha 0. No baked UI text / mi-grid / buttons. Stack-check: preview/ui-write-panel-stack-check.png",
+    "files": [
+      {
+        "filename": "write-panel-frame.png",
+        "purpose": "battle writing panel frame",
+        "width": 400,
+        "height": 181,
+        "frames": 1,
+        "frame_size": [
+          400,
+          181
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong TL-clean"
+      },
+      {
+        "filename": "write-panel-frame@4x.png",
+        "purpose": "battle writing panel frame (4x)",
+        "width": 1280,
+        "height": 580,
+        "frames": 1,
+        "frame_size": [
+          1280,
+          580
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong TL-clean"
+      },
+      {
+        "filename": "write-panel-fill.png",
+        "purpose": "battle writing panel parchment fill (frame-matched canvas; underlaps wood)",
+        "width": 400,
+        "height": 181,
+        "frames": 1,
+        "frame_size": [
+          400,
+          181
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED white-gutter fix 2026-10-27 Asia/Hong_Kong"
+      },
+      {
+        "filename": "write-panel-fill@4x.png",
+        "purpose": "battle writing panel parchment fill @4x (frame-matched; underlaps wood)",
+        "width": 1280,
+        "height": 580,
+        "frames": 1,
+        "frame_size": [
+          1280,
+          580
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED white-gutter fix 2026-10-27 Asia/Hong_Kong"
+      }
+    ],
+    "note_tl_clean": "2026-10-27: removed gray/semi fringe around top-left rope/crystal/moss; archived prior @4x to approved/refs/ui-write-panel-frame-pre-tlclean-20261027-112608@4x.png"
+  },
+  "char_card": {
+    "style": "square torn parchment side card for demo Chinese character (示範字牌); blank — glyph drawn by app",
+    "status": "SHIPPED 2026-10-26 Asia/Hong_Kong (art pass; no app code)",
+    "sources": {
+      "ref": "approved/refs/ui-char-card-parchment-ai-v1.jpg",
+      "preview": "preview/ui-char-card-parchment.png (+ @4x)"
+    },
+    "usage": "Side card next to handwriting board showing the model character to copy. Draw app glyph centered on parchment; no baked Chinese character in asset. Outside torn silhouette is transparent.",
+    "files": [
+      {
+        "filename": "char-card-parchment.png",
+        "purpose": "demo character card parchment (示範字牌); blank, no glyph",
+        "width": 128,
+        "height": 124,
+        "frames": 1,
+        "frame_size": [
+          128,
+          124
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-26 Asia/Hong_Kong"
+      },
+      {
+        "filename": "char-card-parchment@4x.png",
+        "purpose": "demo character card parchment (示範字牌); blank, no glyph (4x)",
+        "width": 512,
+        "height": 495,
+        "frames": 1,
+        "frame_size": [
+          512,
+          495
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-26 Asia/Hong_Kong"
+      }
+    ]
+  },
+  "write_btn_tray": {
+    "style": "single bottom-center recessed stone/metal pocket (no side wing trays); gold/brown frame + gray bevel + dark inset well for two buttons; rivets + moss accents",
+    "status": "SHIPPED 2026-10-27 Asia/Hong_Kong (v4 equal buttons; art pass; no app code; no baked text)",
+    "sources": {
+      "ref_v1_archived": "approved/refs/ui-write-btn-tray-v1-20261027-112608@4x.png",
+      "preview": "preview/ui-write-btn-tray.png (+ @4x); nested equal: preview/ui-tray-buttons-nested-v4.png",
+      "ai": "work/ui-write-btn-tray-v2-ai-src.png / agent attachment"
+    },
+    "usage": "Decorative recessed backing under erase+attack on write-panel bottom. Buttons sit INSIDE dark well. Transparent outside silhouette. No baked labels.",
+    "files": [
+      {
+        "filename": "write-btn-tray.png",
+        "purpose": "write-panel button tray / backing bar (blank)",
+        "width": 240,
+        "height": 74,
+        "frames": 1,
+        "frame_size": [
+          240,
+          74
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v2"
+      },
+      {
+        "filename": "write-btn-tray@4x.png",
+        "purpose": "write-panel button tray / backing bar @4x",
+        "width": 960,
+        "height": 298,
+        "frames": 1,
+        "frame_size": [
+          960,
+          298
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v2"
+      }
+    ],
+    "recess_well_bbox_4x_xyxy_inclusive": [
+      72,
+      51,
+      895,
+      224
+    ],
+    "recess_well_size_4x": [
+      824,
+      174
+    ],
+    "suggested_button_placement_4x": {
+      "erase_xywh": [
+        72,
+        62,
+        400,
+        152
+      ],
+      "attack_xywh": [
+        496,
+        62,
+        400,
+        152
+      ],
+      "gap_px": 24,
+      "pad_inside_well_px": 0,
+      "note": "equal 400x152; left flush with well x=72; right ends ~896 (1px past inclusive 895 OK)"
+    }
+  },
+  "btn_erase": {
+    "style": "warm gold/amber rounded rectangular button, soft bevel, 1px dark outline, blank center (app overlays 「再寫一次」/erase label)",
+    "status": "SHIPPED 2026-10-27 Asia/Hong_Kong (v4 equal; art pass; no app code; no baked text)",
+    "sources": {
+      "ref": "approved/refs/ui-btn-erase-ai-v1.jpg",
+      "preview": "preview/ui-btn-erase.png (+ @4x); also preview/btn-erase.png",
+      "pre_equal_archive": "approved/refs/ui-btn-erase-pre-equal-20261027-125142*"
+    },
+    "usage": "Bottom write-panel action button (erase / write-again). Transparent outside silhouette. App draws label; do not bake Chinese text.",
+    "note": "Asset list historically named btn-write-again; shipped canonical name is btn-erase (same yellow/gold blank button).",
+    "files": [
+      {
+        "filename": "btn-erase.png",
+        "purpose": "erase/write-again button (blank gold); no baked text; equal to attack",
+        "width": 100,
+        "height": 38,
+        "frames": 1,
+        "frame_size": [
+          100,
+          38
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v4 equal"
+      },
+      {
+        "filename": "btn-erase@4x.png",
+        "purpose": "erase/write-again button (blank gold) @4x equal",
+        "width": 400,
+        "height": 152,
+        "frames": 1,
+        "frame_size": [
+          400,
+          152
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v4 equal"
+      }
+    ]
+  },
+  "btn_attack": {
+    "style": "deep red rounded rectangular button, soft bevel, 1px dark outline, blank center (app overlays 「攻擊」)",
+    "status": "SHIPPED 2026-10-27 Asia/Hong_Kong (v4 equal widen; art pass; no app code; no baked text)",
+    "sources": {
+      "ref": "approved/refs/ui-btn-attack-ai-v1.jpg",
+      "preview": "preview/ui-btn-attack.png (+ @4x); also preview/btn-attack.png",
+      "pre_equal_archive": "approved/refs/ui-btn-attack-pre-equal-20261027-125142*"
+    },
+    "usage": "Bottom write-panel attack button. Transparent outside silhouette. App draws 「攻擊」; do not bake Chinese text.",
+    "files": [
+      {
+        "filename": "btn-attack.png",
+        "purpose": "attack button (blank red); no baked text; equal width to erase",
+        "width": 100,
+        "height": 38,
+        "frames": 1,
+        "frame_size": [
+          100,
+          38
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v4 equal"
+      },
+      {
+        "filename": "btn-attack@4x.png",
+        "purpose": "attack button (blank red) @4x equal 400x152",
+        "width": 400,
+        "height": 152,
+        "frames": 1,
+        "frame_size": [
+          400,
+          152
+        ],
+        "frame_duration_ms": null,
+        "status": "SHIPPED 2026-10-27 Asia/Hong_Kong v4 equal"
+      }
+    ]
+  },
+  "write_panel_stack": {
+    "fill": "write-panel-fill.png",
+    "frame": "write-panel-frame.png",
+    "canvas": [
+      400,
+      181
+    ],
+    "canvas_4x": [
+      1280,
+      580
+    ],
+    "note": "Draw fill then frame at same origin; fill underlaps frame rim (no white gutters). Alpha-cleaned 2026-10-27 Asia/Hong_Kong."
+  },
+  "write_btn_tray_v3": {
+    "tray_4x_wh": [
+      960,
+      298
+    ],
+    "tray_native_wh": [
+      240,
+      74
+    ],
+    "recess_well_bbox_4x_xyxy_inclusive": [
+      72,
+      51,
+      895,
+      224
+    ],
+    "recess_well_size_4x": [
+      824,
+      174
+    ],
+    "recess_well_bbox_native_xyxy_inclusive": [
+      18,
+      12,
+      223,
+      56
+    ],
+    "recess_well_size_native": [
+      206,
+      43
+    ],
+    "suggested_button_placement_4x": {
+      "erase_xywh": [
+        120,
+        62,
+        400,
+        152
+      ],
+      "attack_xywh": [
+        544,
+        62,
+        304,
+        152
+      ],
+      "gap_px": 24,
+      "pad_inside_well_px": 11
+    },
+    "suggested_button_placement_native": {
+      "erase_xywh": [
+        30,
+        15,
+        100,
+        38
+      ],
+      "attack_xywh": [
+        136,
+        15,
+        76,
+        38
+      ],
+      "gap_px": 6,
+      "pad_inside_well_px": 2
+    },
+    "button_art_sizes": {
+      "btn-erase": [
+        100,
+        38
+      ],
+      "btn-erase@4x": [
+        400,
+        152
+      ],
+      "btn-attack": [
+        76,
+        38
+      ],
+      "btn-attack@4x": [
+        304,
+        152
+      ]
+    },
+    "notes": "R32b: buttons nearly fill recess height (~11px pad). Erase widened for 「再寫一次」+icon. Final faces blank; nested preview has fake labels only. SUPERSEDED by v4 equal buttons 2026-10-27.",
+    "superseded_by": "write_btn_tray_v4"
+  },
+  "updated": "2026-10-27T12:53:56+08:00",
+  "write_btn_tray_v4": {
+    "tray_4x_wh": [
+      960,
+      298
+    ],
+    "tray_native_wh": [
+      240,
+      74
+    ],
+    "recess_well_bbox_4x_xyxy_inclusive": [
+      72,
+      51,
+      895,
+      224
+    ],
+    "recess_well_size_4x": [
+      824,
+      174
+    ],
+    "recess_well_bbox_native_xyxy_inclusive": [
+      18,
+      12,
+      223,
+      56
+    ],
+    "recess_well_size_native": [
+      206,
+      43
+    ],
+    "suggested_button_placement_4x": {
+      "erase_xywh": [
+        72,
+        62,
+        400,
+        152
+      ],
+      "attack_xywh": [
+        496,
+        62,
+        400,
+        152
+      ],
+      "gap_px": 24,
+      "pad_left_px": 0,
+      "pad_right_note": "ends at 896 vs well inclusive 895 (~1px underlap OK)",
+      "pad_top_px": 11,
+      "pad_bottom_px": 10
+    },
+    "suggested_button_placement_native": {
+      "erase_xywh": [
+        18,
+        15.5,
+        100,
+        38
+      ],
+      "attack_xywh": [
+        124,
+        15.5,
+        100,
+        38
+      ],
+      "gap_px": 6,
+      "note": "exact /4 of @4x coords; y=15.5 from 62/4"
+    },
+    "button_art_sizes": {
+      "btn-erase": [
+        100,
+        38
+      ],
+      "btn-erase@4x": [
+        400,
+        152
+      ],
+      "btn-attack": [
+        100,
+        38
+      ],
+      "btn-attack@4x": [
+        400,
+        152
+      ]
+    },
+    "notes": "R equal-size: both buttons 400x152. Grew attack via horizontal 9-slice (caps 56px). Erase unchanged. Tray unchanged. Final faces blank; nested-v4 has fake labels only."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "小手寫字大冒險",
+  "short_name": "寫字大冒險",
+  "description": "小朋友中文書寫練習遊戲（離線優先）",
+  "lang": "zh-HK",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7ed",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

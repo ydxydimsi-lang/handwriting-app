@@ -1,0 +1,574 @@
+{
+  "package_id": "world-map-v6b",
+  "title": "World map art package (v6b sea + six islands + pan arrows)",
+  "approved": "2026-11-23",
+  "status": "Approved art for game integration. Copied from the approved preview; no redesign.",
+  "cancelled": [
+    "筆畫島 / stroke island is cancelled and is not in this package."
+  ],
+  "naming": {
+    "structure_island": "Display as 結構島 (Structure Island). Do not use 武士島."
+  },
+  "world": {
+    "width": 1836,
+    "height": 720,
+    "origin": "top-left, +x right, +y down, design pixels"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "16:9",
+    "home_view": "the left 1280 pixels of the world (pan = 0)"
+  },
+  "max_pan": 556,
+  "camera": {
+    "description": "The whole painting (sky + curved horizon + sea) and all islands translate 1:1 with pan. Do not pin the sky to the screen. pan=0 shows world x=0..1279; pan=556 shows world x=556..1835.",
+    "pan_range": [
+      0,
+      556
+    ]
+  },
+  "background": {
+    "file": "background/sea-sky-panorama-v6b.png",
+    "width": 1836,
+    "height": 720,
+    "mode": "RGB",
+    "sha256": "9a6c0e1b6520be19222153732dceed62294140d29bc6b4f6bf91b9f3690dad0c",
+    "notes": "Uniform scale of the approved 1280×502 v6 painting to height 720 (scale 720/502, width rounded to 1836). Do not tile, mirror, outpaint, or extend it."
+  },
+  "draw_order_back_to_front": [
+    "background",
+    "unknown",
+    "practice",
+    "literacy",
+    "structure",
+    "adventure",
+    "radical"
+  ],
+  "animation": {
+    "frame_count": 30,
+    "frame_duration_ms": 100,
+    "fps": 10,
+    "loop": true,
+    "source_of_truth": "islands/<id>/frames/f00.png–f29.png",
+    "reduced_motion": "Show the still PNG (exactly frame 0). Do not invent a different rest pose."
+  },
+  "islands": [
+    {
+      "id": "practice",
+      "display_name_zh": "練習島",
+      "display_name_en": "Practice Island",
+      "art_version": "v2",
+      "x": 6,
+      "y": 148,
+      "width": 383,
+      "height": 217,
+      "right": 389,
+      "bottom": 365,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/practice/practice-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/practice/frames/f00.png–f29.png",
+        "spritesheet": "islands/practice/practice-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 383,
+          "frame_height": 217,
+          "image_width": 11490,
+          "image_height": 217,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/practice/practice-island-anim.webp"
+      },
+      "sha256": {
+        "still": "ac2b048e366dc19d9bb0d70eabdd601c045ddb9843da11fe3ca76d97e9abf106",
+        "anim_webp": "d8cfad442295f2458e605457ee4059274a0007a67db0bde8789957dcb7eff6eb",
+        "spritesheet": "c9602cea98b790cfa4a8020a0c458f864e03cbcf2b889d5cde8f2e496493a546",
+        "frames": [
+          "ac2b048e366dc19d9bb0d70eabdd601c045ddb9843da11fe3ca76d97e9abf106",
+          "18a96f47aad0e2ec7f36bb0633e15aaeda3f38e932828c169874facec204fa35",
+          "210b9590cedef832a5d5d77f336f4593b885bc4e0c2844050220589579217069",
+          "28f69bf3bc1adfdc2ccbe87f93a9f45dbaf137ecd7028244bfed6064c3f46cdf",
+          "7f38786184e0a50182deb713062a1fee9557b69cbaf046b4bd98f4282152118d",
+          "b20dc478787c2d0c03791c9fe1957f2f1a571702ccbf0d8ba210edf80345451e",
+          "eaf1c28257c4edd5ce067f4214cf63493d164ee559384afda897e238ea21cb1d",
+          "d36a810cf2712596d7c243b9a0e66e86943a2c530e506a339b82fc4d593dc834",
+          "73c8ca00786298ac22bdf172ba89e4925bd048188f61a2c7c0a0fb92325533bf",
+          "647d18309b7e0ff1079febfd4eae3a753cdaea8ca4d2fd526bce37abe113318d",
+          "284855e736892eac425d193a746f33f80b3014cd11abffa72bf63d845df53be2",
+          "20e71a51bc2ed7c53dd0f880d8028ac8a140e0114eb8a8fe9bd4b654baaf6b53",
+          "0f306ac62c985e348c247abe44dc6410299a21bb3cbaa0ba88b16d0106fb1824",
+          "28ea255a3f278fef0f9c5c5e4b6dbc1761a0899e3b37ec9bed3717e6cf4f9f0e",
+          "90ded94b9745eec9dcb5d0f4dae4c681d0af9ec4a50bc80a27392a4b9937af66",
+          "d4bba6e8d1c4b6b6fb3d1baeab85f62bde7c899b48f5ae357c0d147b0fc8d336",
+          "2425c5db90243edb288e40c4c481babea79d00f3281df19807fb31d69e9ca71b",
+          "3391c09f4370cf7edbb1387c68e1855517e480233f77681e4c22b2ad208f590e",
+          "13eaca72b801dc4e52d2cab53560523c063e09d6f35b3cc3b46b3e2beb47446b",
+          "96cbb8a9f1081e0ab3ca43594e1ed574516ce28c7ac3b4856f03538f6130d5e6",
+          "da4e2976ed2db4e7f256da6e30a84653c876b897606c189598d1d3dbce4b372c",
+          "a67cb66a0171c7c73e7520e8a2a6da1e0854e3819e61a2425288068d9d94b083",
+          "079baa762a34fa532941a90ebb30b2598c6b95470058425621422522a2945a81",
+          "2444de6f02640293bc3117cfdb0019b5132c9faa757df668c226c1e41d162363",
+          "a4151c162638a7eb93c30007cf574cd157f021b141f6cc8874063c933984f920",
+          "e026ef73cec1a526ecd7e15d9812d9eba6228f8fee80f8e1f8a5c5434ffe5537",
+          "0b2eee7be2ebd6bc03b32f33cf46993ca1e877d97880b722e5dc7dcf6e08d0c1",
+          "e47a8910d42a688f90f2e01acbe825b4aa5913eaaf818b784d0902476513c82a",
+          "4630c980886ac6f5c42bf369bd2772ad8b7eb17dc19899266f30a461c659d1fb",
+          "b334457ef3ab4d7b7eaeccec98e7cecfeb08a2d1cf9f014c830173a736e4d7e0"
+        ]
+      }
+    },
+    {
+      "id": "adventure",
+      "display_name_zh": "冒險島",
+      "display_name_en": "Adventure Island",
+      "art_version": "v5b",
+      "x": 431,
+      "y": 299,
+      "width": 472,
+      "height": 284,
+      "right": 903,
+      "bottom": 583,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/adventure/adventure-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/adventure/frames/f00.png–f29.png",
+        "spritesheet": "islands/adventure/adventure-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 472,
+          "frame_height": 284,
+          "image_width": 14160,
+          "image_height": 284,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/adventure/adventure-island-anim.webp"
+      },
+      "sha256": {
+        "still": "03a7bcf4663732b8fd96366b4ad2d06761fc1e89dc08fa4baef003bf83c317cf",
+        "anim_webp": "ccfce23ac6ceff705a59f85aca1e9fc98c8c9627742a0eeea8c1cb2f77c8e4ee",
+        "spritesheet": "0386790e2f8eb63a676bb6a9e3bb0c1eea66f8c1fb8de4f95699c3384e6fff91",
+        "frames": [
+          "03a7bcf4663732b8fd96366b4ad2d06761fc1e89dc08fa4baef003bf83c317cf",
+          "3d22ecf34bfe21b4381a5b737e85a08b36745dd64e8d6288c0601c9465c5fcb9",
+          "1713d229ab0f960bc1aa2edf385a71c58ca9e829175aec9226e190a4dd6f3ea9",
+          "d36222651f7d45b2d2764fb2648555d503bd50b9f3558587fbc41c15d98b90b7",
+          "1c9c4574fbc726e04776c40e38ef409add84f4b1a50af3668c589bcc58f55564",
+          "a5cd4210f4536c6df697d2d4329c83000a700a0cb34d05760c4149d57de86d34",
+          "8954ed6b48b080c70f399010478a8589d83fb7eb0036cfcc684659676ffefc48",
+          "0ef5d0262387e397a6e096314e0022317448b9a95e92082a8ae5fd9453d0a95c",
+          "699e9ae857a53ed3569f2881a303b68c9596844d2e0d1fc9ebc38b0e557997bc",
+          "25eacd294a8a3cab1bd03ee66afdc1ab56e23479ac041e6468fe6a84f92e287c",
+          "8fde213113f482914cac7088cba86c0b325ca66ef2b77b22060b9c5f4fdae3d3",
+          "6f15cd8d2f733d841307b3567a2e0e715c2a2a10969700ead33d0a978e770f15",
+          "d90233758f1f331e4cf7d69d8b5523442d8c86caafc6c4fa52dd1c5670c70721",
+          "929f8f682a78566402acf0bf9602e1badc03c2d93b73dc74b29314f9efb92b68",
+          "2767d028fd9d591ca985c3eb636cff7b8251fbe3238ef741247ac68030654a24",
+          "c3b8c339152d8c403ce1e885a1f19f120ad8afa7ec8208325158516789c9424a",
+          "e5950ca16fdef3d1eae8a22a0fb46b9bd286802de8dca73fb32c224befe3a7f7",
+          "d5a8dce01252d4012289d8ff1ef2392278334df7feb080c0e702b562bafc47f8",
+          "197a6ce40c0a72de7b8b9bdc354b260cc84262ac166f215955775f8c2c49ab1f",
+          "6d7ca0a9863bca1085112e9ba84c956c130c992d2e66855084900398c325b2a6",
+          "21db4c2ac57abce6a0a7b82ff6c645d61df77f4102358c3cbe6c22ff6a032652",
+          "ad99f58683db1dc8e12f17be14e7fd0d575503f467ee91f4d8164b3ad68bf9cf",
+          "9d31583aa9f5c0eed94a8587890f27c69ef5dd7692258ba1972c755a2c4b84b9",
+          "c8f230453552f638f704aa4f348ef3eb7b51ee74587f5dceb9bbddabbd915ee4",
+          "a08aad00c1527c5069773084a590a31f4a2fcc008a725954c8c8d27842fe5bbb",
+          "986cb48b976d0a24cec3434d69eadd57b98b3b5f59de735b27e87d38775b5800",
+          "3014260aa8758c4c0f2cfaee92b20a7437c903c8536483ea1929779a92f68ed3",
+          "6351eeec03682d406ecd20d0d382f3a1cc140036f43775a838beec6c440447e4",
+          "526053a79d6342835759f9c1ef70b0667f3b6c97d13e9130aee8990f54996b41",
+          "752c8305f7282f92eaf51fe5db6cea2a92088c804d25bc88e6ebafac069dde6f"
+        ]
+      }
+    },
+    {
+      "id": "unknown",
+      "display_name_zh": "未知島",
+      "display_name_en": "Unknown Island",
+      "art_version": "v1b",
+      "x": 820,
+      "y": 98,
+      "width": 313,
+      "height": 174,
+      "right": 1133,
+      "bottom": 272,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/unknown/unknown-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/unknown/frames/f00.png–f29.png",
+        "spritesheet": "islands/unknown/unknown-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 313,
+          "frame_height": 174,
+          "image_width": 9390,
+          "image_height": 174,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/unknown/unknown-island-anim.webp"
+      },
+      "sha256": {
+        "still": "677646b2392f9ea99da49cce83920be500996e88271e798e4590f7134aea9d44",
+        "anim_webp": "24a0f62e6bf15c30e08b92d3bf248c4abf3fc38f9eef10edfb7f8ac6612716a2",
+        "spritesheet": "d1339550aa7256b2ae7f13ee555d838d059c05866bef7344a9ccea663e07760d",
+        "frames": [
+          "677646b2392f9ea99da49cce83920be500996e88271e798e4590f7134aea9d44",
+          "cee3eb4a24ba9d90b5552c112de6f1b26ce1916b8078aaac5670cb660831bca8",
+          "f9237b66eedf37601660a48ae8e1c3f9c75323b5c6bba825dcfd527264b3b658",
+          "3f667f7c48d95012f772acf884f4121674bfe6dfffd5fb50c8243cdd82108b63",
+          "96b277e16aa595c9a0d97436c20bf91c76c2fde80cbbb1800c682e3fb4b63d45",
+          "f7887bc7c172717b865ce5eff0c9a66ac52c146f12034a54d8341d2a4be64096",
+          "2d927870f4f702108fca8a1cb7f72db449ecb263c8db78efa402d5382efe8125",
+          "9c25d698d810b5961a3680413f2e93420c030a4558d548d07c8dacc872a8ecb8",
+          "10991a0f8a8f6daba63141a9a9168d802076bb7f997dc179f3c54e194f6597e1",
+          "240cb591b72dc56713507fe0973c791cfd1d9f401d54e2abc37dd5b14c9880ea",
+          "ac743f6fc4e75625cd616ec0f27da864e6275bd32dd0dd0a5df1d94be0569258",
+          "ce0c7531460059f2ed400e647b1f5614f268d37fc30d179a506978729f125b8b",
+          "d79f7997bc8e54f6c58048c9d367b43befbc36b04a8e9a01b1600eab15a216eb",
+          "090a9ba3df0b2338e772966f22f96976c823b58ca0fc0bafd3668b138b5c27e8",
+          "cfd238b6203a7b97f54d50a2b5a81cb039aa2bd901f32bb062e21998b7f9e446",
+          "c5bd05ac33ed6881343376c847a9830ed55c2e91b5d9272c8d430632fa177731",
+          "949f2ffa2c09c7598eb2eb5a15369a1685a59edc308d7f826bb8624a95c3a1be",
+          "be6b842919eeffa908a717f24efcd525005110ac8f0d9d898b982fb23d6ad9b7",
+          "26aa836bf89c41a88034cc3261aec666c8350b42df2a8d3db63eb3e0465b9e09",
+          "60e0ce0c28900a7a1009bfe938a81ff1a1c3b1838efe1b46427d2f4f239e18dc",
+          "0accf5df17caaebb5e84b974964f5d24d2f24aed149471601c14c9818346cc3d",
+          "0ee4b9d598c30f2b0be5307d4e9bafe1fece1f266c1a0c8cccb6c6075510960d",
+          "dc2418797877be52cc285f302f113e158c6657725b6062a1dff95c85c661e781",
+          "d2d13768da4e75fb0b9463e54f0d109806d204885941b946d0c23c7ca8e91678",
+          "af34ff4c5fe6d55c87d0521cbdc52ab916dd175361e02ef71f1f4a98df48b8d0",
+          "962c7e9792a4f9bc4fa9428c4fc0a5dd6b466e0384c2f9233e2e07469fde1683",
+          "e9a13a492c355297f0516dfd07594487102bca6f91af87947c6453f89131f330",
+          "e41b2097f807509b5642404014076b2a70b02268042e218ed5c59ef3ca4c37d6",
+          "8ce6eec3fce80892e3380fa0427fbeff4286b1c53401f4e568d1e34dc04a6e6c",
+          "72ecf9e88af15c5f6c6aca8374b1762c7089a6b43bfea4ef216c41b4c65ccef7"
+        ]
+      }
+    },
+    {
+      "id": "literacy",
+      "display_name_zh": "識字島",
+      "display_name_en": "Literacy Island",
+      "art_version": "v1",
+      "x": 925,
+      "y": 252,
+      "width": 320,
+      "height": 214,
+      "right": 1245,
+      "bottom": 466,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/literacy/literacy-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/literacy/frames/f00.png–f29.png",
+        "spritesheet": "islands/literacy/literacy-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 320,
+          "frame_height": 214,
+          "image_width": 9600,
+          "image_height": 214,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/literacy/literacy-island-anim.webp"
+      },
+      "sha256": {
+        "still": "d682a6e2b3325b09a2467c2466470e65f101bfdbb8111a999847d2d67415fd23",
+        "anim_webp": "52ab57e9b61fe02c7ae4899ef0a2a91c0f7d28eb24d3ca01255a0573af021aec",
+        "spritesheet": "d2442879184b2f434130aae99215b019be18f25b57d7eb3231b73c0a98a770ed",
+        "frames": [
+          "d682a6e2b3325b09a2467c2466470e65f101bfdbb8111a999847d2d67415fd23",
+          "d7b1f483a2842f652b4d8ff432a3f054688e4054773a2b89bc7ef7c671983706",
+          "27b6d4ae465eed7d84d56035256f09fcaa49f920181cabbc1e73f3167e9c64dc",
+          "d416c064c6d2e2e9613f0b7f667e2e091cb1e59849dd56806323c3f6e8e50e6d",
+          "17431678526a3554fa1a02d47ce5732a87802bcff081793e15f482250ae0cf48",
+          "f18a74c2058b632f60d6099de1110d935cc0ae276de166261bc20601e8e1d4fa",
+          "0a416fb1f9e0c085fcbaa8ccf3534ac08ae231a47258cb99c82b6496f334b375",
+          "0912de1879bc01ad58b690bcef37bdde35c3c7f0722fc6c11c87579df42b64c7",
+          "80202593d7d74181d5cdaff314969c9c046bb25f5c59dac00b285a14d678553d",
+          "3929be33ca593da763d089e6048f7d1012ff475c37d5d2495cc3e8ed572917bf",
+          "baa4334ad82f23ce8046cee86dba73132bd898575c746e00d7d51abb1a686b80",
+          "f00838555028e63281c30e792bf70b1b9b5399d2d5d020243776b4da78ffd831",
+          "f953e9562a0c96256b01bd9182d541304640a881ad6e60f2b828aa3631ef7764",
+          "868c9dcb48db07aff54281918a828276a4c17254bb4975809c5a6c4f2e4538b8",
+          "b9255725d35efc8c0bca47c2349436f41acd333b5eee1bfec9c29dc218db3179",
+          "04b6a190fd7de5f143e791fba0519aed615bb99c1a3c1ade98cbcb84a2e7a597",
+          "38a3042bb91ef191ef5717137ab6e7ef4d572aa3e7d6ba00cdab73bf4fd4efa4",
+          "e930db172710e0aedaa82e0663f3eb3a447420650ab6ab552c8dd23cd264407d",
+          "dfac1b119c41d7ea52cfd3c4e13878197d817ba05185afed58931ed3ae701bc3",
+          "de3bf8010f42a6795cfc4226e36ccb63da5331820879111c8a4137095d9dbac7",
+          "d3ceaa024c7dd1dd04b434a821d5fd8b8478650f18701e304220c5e2904bb3be",
+          "255c5fe0e47a34cc1d4ba6f412866a7221b95738f7df101a863cbc89ea088a35",
+          "96ab50dd0e946f78f87b4e275e9c0069b8e19a1c9d750418e9269a2136543bfd",
+          "f6a9b9f972f66b05e7763ce1cd4c4c9fbc1b92901c64da8dc5035544d253582f",
+          "4c335cff5b6283314a8cc1f27bf2428cdd211b6c9c102d8bc516224dbb3aed95",
+          "6c3eb73f0a43d1c12020f5e7604809f3d55b7791cba2a05a24ac8dcdd082b2b2",
+          "febf21535935d8de4af621ab4ab7d9be594b4c755ce91086146441cedfc78a37",
+          "72bc4e4b8606c36a032777ab0746f2abfde50db854c69fba9f8dc1c507bcf89a",
+          "2b7251667f104694911f0a793b8c203d004e1ad5f88504d5d299bf8bdb874c93",
+          "72bdf9dd2097d27543c8ab671e756dfb250fa390cd346851aecbb8a104c15cc1"
+        ]
+      }
+    },
+    {
+      "id": "structure",
+      "display_name_zh": "結構島",
+      "display_name_en": "Structure Island",
+      "art_version": "v1",
+      "x": 1320,
+      "y": 90,
+      "width": 400,
+      "height": 267,
+      "right": 1720,
+      "bottom": 357,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/structure/structure-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/structure/frames/f00.png–f29.png",
+        "spritesheet": "islands/structure/structure-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 400,
+          "frame_height": 267,
+          "image_width": 12000,
+          "image_height": 267,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/structure/structure-island-anim.webp"
+      },
+      "sha256": {
+        "still": "84f9297dedd0638743bf3d1f76a377e8b68ce5a114990b13475c432ab4321ac2",
+        "anim_webp": "3c5767fb37d01628c16660e0d1c031c8f1b85cf92709c31dfa7acb7f10080915",
+        "spritesheet": "33decd22c5c5c9741a7b9389092d82e6f04f543ccf9d3294054d13828404e2e5",
+        "frames": [
+          "84f9297dedd0638743bf3d1f76a377e8b68ce5a114990b13475c432ab4321ac2",
+          "21672e7bcf520d287b55f30a709db77dd180a8649ca3b9a3d28cbbbef2ca268f",
+          "67f6f069720ec5c8a6be3805e7a6986002476e2466436c6d5f0e014b21901f9f",
+          "fb86eb55bdc0ac8c1fe4a1b0d42b91a2de3b38780f632ccbfdd4ea867a7176d3",
+          "c52066b990d61259a9fa39b7687ddcb944f901201b3f9e25e773df6b5556124b",
+          "a856f1b664efb8b2eb31f56de53c079ca1cc7deb93da5106a7a2e3d122f64f29",
+          "10d0278ce03cd33425fe40789e5580640fd5936633908b7d048759c9b224a6fd",
+          "9b70e7256b6ac7a4da42f9ef54c98c835171d36761a4e7f34e02536ea60abadd",
+          "aaa43ae457f9d65f465be878d30343ab545d28151bc8cfc0f1879e9ec2ba47c3",
+          "9925c1d1b0f24e7914a38730dd91d97d32cf4c62c3e9818584b5135d2dddfe0a",
+          "5c9dea98fea63e8a24ea06f72a86dd1608205305b061351d8d7199ec7ab46d27",
+          "aa5d6e00e40778dead25fb5d7961a8122ecd4e9f5f86835e3193eefd6c06ed06",
+          "fdb3b4f5022331163cb6ea77fffa8caeb23437f44a8107dd106dbbfb5f6a2edb",
+          "7b95e17dc2643f01800e400f2aa3a7b5fb46a0973bb698e907a54b27e798e868",
+          "204e07d10c8dcebf03fcda7c20cdab5faf6e1adebfe648ac250835a203a5c892",
+          "c69aefbb5172410d44fef31d0ca711c665ad2fc7ea51793ba099b2086c8075cc",
+          "814c42810bf9ecc079f344312d9f4a5b9ab8fb46c9348152985daec828089510",
+          "27e5ade31d599eceb44570cbd16f00cef3539dc4623d3cd4d5201f7d87edb0e6",
+          "26c60bb8c4f7af84de303f47b323e2282ee072d333bef2e390d5dccf4020063e",
+          "f0e98f6c55cbfeffb57d6d3ba78d299e5a9355b13d44ffbb5693311aa054d2f7",
+          "3dd2326c023d59a3781140f20c24f3349e072b2df8098094e26fff4347175807",
+          "55670a867fcc0d77233cf48ee056284c157db14219e587718328508ff0feb778",
+          "3d7649c0a3a073f9cc137b993e523f04b6ba5201343af50fd2d57bfb9242b47a",
+          "8f9ff90c83462f37ac4affeb5cf9e9e426780c5704cc4c5df028c8d24c0e2700",
+          "7809718c7c35e86831c200e77ebc6516a7746da60c44859e2042780c940170a2",
+          "49ae91b9575d8ebe3acac1b48d78a7697d5b721f04ffe2de0610ba776bdd63d5",
+          "fd3477bfbaba511d3e5186d397e9798675b82a16d114b7195629c3d32a02521e",
+          "6440a697d0aa5970cdb2015acfc4ad5fe99660c68277acf046aa3c2a83fd664e",
+          "838861d5d8acff4ef00e3010f438cf91959f9b4f7371459366c77ea69849d13a",
+          "cebf8cafc8ea15ffcacafa79019dd820f361a3cfededa380a754fd55227fb634"
+        ]
+      },
+      "notes": "Display name is 結構島. Do not use 武士島."
+    },
+    {
+      "id": "radical",
+      "display_name_zh": "部首島",
+      "display_name_en": "Radical Island",
+      "art_version": "v1",
+      "x": 1320,
+      "y": 390,
+      "width": 400,
+      "height": 273,
+      "right": 1720,
+      "bottom": 663,
+      "animation": {
+        "frame_count": 30,
+        "frame_duration_ms": 100,
+        "fps": 10,
+        "loop": true,
+        "layout": "frames/f00.png … f29.png (zero-padded). Optional horizontal spritesheet is left-to-right f00–f29. Optional WebP is the same 30 frames, loop forever."
+      },
+      "files": {
+        "still": "islands/radical/radical-island.png",
+        "still_is": "frame 0, use for reduced motion / paused",
+        "frames": "islands/radical/frames/f00.png–f29.png",
+        "spritesheet": "islands/radical/radical-island-sheet.png",
+        "spritesheet_layout": {
+          "columns": 30,
+          "rows": 1,
+          "frame_width": 400,
+          "frame_height": 273,
+          "image_width": 12000,
+          "image_height": 273,
+          "index": "frame_i is the crop at x = i * frame_width"
+        },
+        "anim_webp": "islands/radical/radical-island-anim.webp"
+      },
+      "sha256": {
+        "still": "85030ab6b9a49db36663cd78baab1253146fe3546d0e47d19452feb4618738c6",
+        "anim_webp": "8e3d6a39212edef2e3623825eab892afc86c2e362ec4bf787d432e21790524c0",
+        "spritesheet": "282c79a701c9dc214eda4e562f5931e13da3b7d020b2c46415f43b4c0f78e55c",
+        "frames": [
+          "85030ab6b9a49db36663cd78baab1253146fe3546d0e47d19452feb4618738c6",
+          "70976c7694a4f61b10535c6b12f260226ef0916550a53cdd377d16eb2ad86f08",
+          "dd6e5514c950ad2c7d5e2a9b7dfeabf3e967758f9fde5ac87fbb5b0f012c1d51",
+          "21cae34b0b0e83d1a77c695fc539bae10e2a2b4de776d7a24d9c0e50f79d0f88",
+          "0aa270d52bbcd3ed256988c9d73a0835cb6c441396b56941c7794b98a257bf2c",
+          "2080a15e1189f365dcee3087a37f3e99b9587da40ad12f2627ad85def0ad21c9",
+          "3fee32879d3b7d870a01a7efaa3bf0f9b238961a9040566f2954c8bdb8ce7f46",
+          "5363f2f496483ff693d09da22800ab5cbedfdb8801074561f6b456eae6c3c5a6",
+          "1c92e1beb88e28ce2e8de7a2aea64314f984191dff16a3838974cbf3cfccff7e",
+          "0afa3cb2dc8f1dd96fe8da9584f31d658f8916e09911557b4952f89288b41c8b",
+          "01ed6ffe5fe5948ee7bb34efb258537a9145e69d96448d71676ce17addc130ac",
+          "f927b73de625df5f92d108af86098b455b7292a9e4cdc21f9550306797a0b825",
+          "b73299984806ea59a2c8e158ce135d7c13ceec07eeb365d60b5f709073a2e06c",
+          "8be8ddefb3c0c107c104384f002256698fa746bcdd96257f2a0d3d4b79c3c18a",
+          "aecd53f79edadb1a09e100ea8fefe37be79f750dd5248eeb7c174efc56726811",
+          "bcf4f43ef5062447e255b224690f72fd65029ae5b4d6cb8b416991f15ad81bfa",
+          "b7a02af142b070eb1f230cc9ae9127b9f0e6d2938544cf5ace4dca0c6690a070",
+          "c1c0a1235119a5c514f0da3c596b0fee3b742d607038ce3540247cd62ab74812",
+          "55b6a30455d4abf5a230483e61fbe37c8b94bc42a365a41a503dc91ffb036132",
+          "2f97e1d946791e33d8f666195f1b0918762dd6e4fc8fe6f871f017b9498f49bf",
+          "86b806d3a143581cbe7c805d985b4c59dd1607c83b44b9d077681d301aee8dc0",
+          "61424fce5b7558b2a48b5fc3e11cbf9e2cf78bae15df9139c2ab40190cb0ccd5",
+          "7771424b032ebd76571a55e3e6a5af43e91d802bd583acfa65449d67ab21c2f8",
+          "107744668e56b9b316eb3aa0da5d713208f779a27f06d4f7f032fd17aa018df0",
+          "6966ef4b82dfbfa635f5536687943c4d7962b4bdaaaa5a6c50c67ebe71592e85",
+          "326fed3bbac89d3706f3b5d8669f14553317af2dbfb74d1d337a2ac41978ddba",
+          "35b25d9784d796fe5eade7fceb3e3394558fe7156004ec88c93327a8782dc41e",
+          "20b0920d0d305b7e858ade70a8cc755b28831de989c5abefda9cee0176c1aefd",
+          "2a6f819efa981b102c99b61063fce295904f837424c79cfcdb8628a51f037353",
+          "f4a7aee6e1285d060d05b2dbf2c18a11cdce142fc581a988e82c1b77f0e5b5f7"
+        ]
+      },
+      "placement_version": "v1b",
+      "notes": "Art is radical-island-v1; placement is the approved v1b position (1320, 390), 60px lower than the earlier (1320, 330)."
+    }
+  ],
+  "direction_hints": {
+    "role": "Non-interactive direction indicators only. Not buttons.",
+    "display_size_px": 48,
+    "native_size_px": 24,
+    "placement": {
+      "left": {
+        "x": 8,
+        "y": 336,
+        "space": "viewport, not world. Vertically centered: y = (720-48)/2."
+      },
+      "right": {
+        "x": 1224,
+        "y": 336,
+        "space": "viewport. x = 1280-8-48."
+      },
+      "inset_px": 8
+    },
+    "visibility": {
+      "left": "show only when pan > 0; hide when pan == 0",
+      "right": "show only when pan < 556; hide when pan == 556"
+    },
+    "interaction": {
+      "pointer_events": "none",
+      "click": false,
+      "keyboard": false,
+      "tab_stop": false,
+      "role_button": false,
+      "aria": "decorative; hide from accessibility tree (aria-hidden)"
+    },
+    "files": {
+      "left_24": "ui/map-pan-arrow-left.png",
+      "right_24": "ui/map-pan-arrow-right.png",
+      "left_48": "ui/map-pan-arrow-left@2x.png",
+      "right_48": "ui/map-pan-arrow-right@2x.png",
+      "use": "Prefer the 48×48 @2x assets at design resolution (they are exact nearest-neighbor 2× of the 24×24 originals)."
+    },
+    "sha256": {
+      "left_24": "b569caed02bdac823f63697f4439200ab51d79f07924e93c177815818e70d8e5",
+      "right_24": "6bcb574a9750b66e16b4475f18ebfbcf35fcb59e7a86461bb1d7486bb4fe5bbd",
+      "left_48": "1e3166990a6f088803aeef92a77e1fed10e3b04708d93dd071b7a7d2f5327f15",
+      "right_48": "3be16edc14f9f13c212e2dfd0bdd6218ca551a1f7df1242f8dd12f6f7a4f1ce7"
+    }
+  },
+  "controls": {
+    "allowed": [
+      "pointer drag / touch swipe, continuous pan in 0..556 design pixels",
+      "horizontal wheel / trackpad: use deltaX only; do not preventDefault on vertical scroll"
+    ],
+    "removed": [
+      "Home key or 回到起點 button",
+      "on-screen 向左 / 向右 buttons",
+      "slider / range control",
+      "keyboard arrow keys as map panning",
+      "clicking the hint arrows (they are not controls)"
+    ],
+    "pointer_mapping": "Convert pointer deltas to design pixels with worldDx = (cssDx / viewportCssWidth) * 1280. Dragging right decreases pan."
+  },
+  "responsive": {
+    "notes": [
+      "All sizes and coordinates in this package are design pixels of a 1280×720 viewport over an 1836×720 world.",
+      "Scale the 16:9 viewport uniformly to the device. Do not stretch anisotropically.",
+      "Keep max_pan = 556 in design pixels, not CSS pixels.",
+      "Direction hints stay locked to the visible viewport (vertical center, 8px inset), and do not move with the world.",
+      "Map content (background + islands) uses one shared translation of -pan on x."
+    ]
+  },
+  "preview_qc": {
+    "home.png": "1280×720, pan=0 (right-side islands are off-screen). 30-frame GIF also provided.",
+    "panned.png": "1280×720, pan=556, shows 部首島 and 結構島.",
+    "arrows-on-sea.png": "1280×720 mid-pan=278 draft with both 48px hints (style approval mock).",
+    "arrows-checker-sheet.png": "enlarged checkerboard pair of the arrow art.",
+    "files": [
+      "preview/home.png",
+      "preview/panned.png",
+      "preview/home.gif",
+      "preview/pan.gif",
+      "preview/arrows-on-sea.png",
+      "preview/arrows-checker-sheet.png"
+    ]
+  },
+  "checksums_file": "SHA256SUMS"
+}
