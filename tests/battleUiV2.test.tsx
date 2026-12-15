@@ -84,7 +84,7 @@ test('each target updates real card heading/glyph and accessible name, not a bak
 test('all selected s1 heroes retain actual identity, dynamic names and their static back render in full battle markup',()=>{
   for(const id of ['otter','bird','bunny'] as const){
     const save=chooseStarter(defaultSave(),id),before=JSON.stringify(save);
-    const h=renderToStaticMarkup(<BattleMode otConfig={config} boardSize={320} save={save} onSaveChange={()=>assert.fail('SSR must not mutate save')} hideLevelPicker layout="landscape" />);
+    const h=renderToStaticMarkup(<BattleMode otConfig={config} boardSize={320} save={save} onSaveChange={()=>assert.fail('SSR must not mutate save')} hideLevelPicker />);
     assert.ok(h.includes('battle-ui-v2'));assert.ok(h.includes(`data-hero-id="${id}"`));assert.ok(h.includes('data-hero-facing="back"'));
     assert.ok(h.includes(stageName(id,1)));assert.ok(h.includes('再寫一次'));assert.ok(h.includes('攻擊'));
     assert.match(h,/battle-status-hero/);assert.match(h,/battle-status-monster/);assert.equal(JSON.stringify(save),before);
