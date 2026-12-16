@@ -1,0 +1,14 @@
+---
+description: Structure-island isolation, normalized cut coordinates, and Hong Kong Traditional Chinese copy
+alwaysApply: true
+---
+
+# 小手寫字大冒險
+
+- Keep each island in its own folder. Structure dojo lives in `src/islands/01-structure-dojo/` and must not import adventure battle state.
+- Character seams come from `src/data/characterBank.json`. Coordinates are normalized `0.0–1.0`, never raw pixels.
+- Preschool hit boxes use `src/data/otGradingConfig.json` (`slashTolerance` 0.09). Touch targets stay at least 56px.
+- All player-facing copy is Hong Kong Traditional Chinese. Do not add Simplified Chinese.
+- Do not delete pixel-art sprites, audio, stage select, or existing character lists.
+- Enclosing characters are done only when every `cutZone` is cut. One side is not enough. One stroke may cover several zones.
+- Three-part characters (`pinzi`, `left-center-right`, `top-center-bottom`) have two non-overlapping zones. Completing one zone must not clear or retrigger the other.

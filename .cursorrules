@@ -1,0 +1,9 @@
+# 小手寫字大冒險
+
+- Keep each island isolated. The structure dojo plugin is `src/islands/01-structure-dojo/` and must not import adventure battle state.
+- Character seams live in `src/data/characterBank.json` with normalized coordinates from 0.0 to 1.0.
+- Preschool slash tolerance lives in `src/data/otGradingConfig.json` (0.09). Touch targets stay at least 56px.
+- Player-facing text is Hong Kong Traditional Chinese only. Never use Simplified Chinese.
+- Do not delete existing pixel-art sprites, audio, stage select, or character lists.
+- Semi-enclosing and full-enclosing characters require every cut zone. Cutting only one side does not pass. One continuous stroke may cover several zones.
+- Pinzi, left-center-right, and top-center-bottom characters use two non-overlapping cut zones. Mark completed zones independently so the first cut cannot retrigger or cancel the second.
