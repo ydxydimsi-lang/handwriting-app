@@ -449,9 +449,10 @@ export function StructureDojo({
       setHitPhase('split');
       setSliced(true);
     }
+    const multiEdge = g.structure === 'SEMI' || g.structure === 'ENCLOSED';
     setShowBanner(true);
-    setBannerText(fb === 'hit' ? g.structureNameZh + '：一刀切！' : message);
-    if (fb === 'partial') setBannerText('還差一刀！');
+    setBannerText(fb === 'hit' ? g.structureNameZh + (multiEdge ? '：切開了！' : '：一刀切！') : message);
+    if (fb === 'partial') setBannerText(message);
 
     const box = glyphBoxRef.current;
     const slice = sliceRef.current;
@@ -501,19 +502,19 @@ export function StructureDojo({
     if (!drawing.current || !run || !glyph || !q) return;
     drawing.current = false;
     const pts = focusStroke(pointsRef.current);
+    const edges =
+      glyph.structure === 'SEMI' || glyph.structure === 'ENCLOSED'
+        ? enclosureEdgesForSlice(glyph, sliceRef.current)
+        : [];
     let result = evaluateCut(
       pts,
       activeGlyph?.char === glyph.char ? glyphOnVisualSeam(glyph, sliceRef.current) : glyph,
       q.accepted,
     );
-    if (result.kind !== 'accept' && result.kind !== 'ignore' && result.kind !== 'blocked') {
-      const edges = enclosureEdgesForSlice(glyph, sliceRef.current);
-      if (edges.length) {
-        const along = evaluateEnclosureEdges(pts, edges);
-        if (along.kind === 'accept') result = along;
-      }
+    if (edges.length && result.kind !== 'ignore' && result.kind !== 'blocked') {
+      result = evaluateEnclosureEdges(pts, edges, q.accepted);
     }
-    const applied = applyCutResult(run, glyph, result);
+    const applied = applyCutResult(run, glyph, result, edges.length || undefined);
 
     if (applied.feedback === 'miss') {
       setShake(true);

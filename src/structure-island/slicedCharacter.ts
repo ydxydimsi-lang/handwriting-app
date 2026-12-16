@@ -183,6 +183,37 @@ function bestGapSeam(
   return bestMin(prof, runStart, runEnd);
 }
 
+function bestSmoothSeam(prof: number[], lo: number, hi: number): number {
+  lo = Math.max(1, Math.round(lo));
+  hi = Math.min(SLICE_SIZE - 2, Math.round(hi));
+  const win = Math.max(4, Math.round((hi - lo) * 0.12));
+  const smooth = (y: number) => {
+    let s = 0;
+    let n = 0;
+    for (let k = y - win; k <= y + win; k++) {
+      if (k < 0 || k >= prof.length) continue;
+      s += prof[k]!;
+      n++;
+    }
+    return n ? s / n : Infinity;
+  };
+  let bestY = lo;
+  let best = Infinity;
+  for (let y = lo; y <= hi; y++) {
+    const v = smooth(y);
+    if (v < best) {
+      best = v;
+      bestY = y;
+    }
+  }
+  const floor = best * 1.08 + 1;
+  let a = bestY;
+  let b = bestY;
+  while (a > lo && smooth(a - 1) <= floor) a--;
+  while (b < hi && smooth(b + 1) <= floor) b++;
+  return Math.round((a + b) / 2);
+}
+
 function bestMin(prof: number[], lo: number, hi: number): number {
   lo = Math.max(1, Math.round(lo));
   hi = Math.min(SLICE_SIZE - 2, Math.round(hi));
@@ -704,7 +735,7 @@ function assignPartsBySeeds(
 }
 
 export function createSlicedCharacterImages(glyph: GlyphDef, splitRatio?: number): SlicedCharacterImages {
-  const key = glyph.char + '|' + glyph.structure + '|' + (splitRatio ?? '') + '|t437-gutter';
+  const key = glyph.char + '|' + glyph.structure + '|' + (splitRatio ?? '') + '|t438-tb-seam';
   const hit = cache.get(key);
   if (hit) return hit;
 
@@ -800,10 +831,12 @@ export function createSlicedCharacterImages(glyph: GlyphDef, splitRatio?: number
     cuts.push(Math.round(rect.x + rect.w / 2));
   } else if (structure === 'TB') {
     const prof = profile(d, 'horizontal', ink);
-    const cut = bestMin(prof, ink.y0 + H * 0.32, ink.y0 + H * 0.68);
+    const cut = bestSmoothSeam(prof, ink.y0 + H * 0.32, ink.y0 + H * 0.68);
     cuts.push(cut);
-    partAImg = exportMasked(data, (_x, y) => y < cut);
-    partBImg = exportMasked(data, (_x, y) => y >= cut);
+    const votes = gapVotes(d, 'horizontal', ink);
+    const owner = assignPartsBySeeds(d, 'horizontal', [cut], ink, votes, glyph.char);
+    partAImg = exportMasked(data, (x, y) => owner[y * SLICE_SIZE + x] === 1);
+    partBImg = exportMasked(data, (x, y) => owner[y * SLICE_SIZE + x] === 2);
   } else if (structure === 'LR') {
     const prof = profile(d, 'vertical', ink);
     const cut = bestMin(prof, ink.x0 + W * 0.28, ink.x0 + W * 0.68);

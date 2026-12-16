@@ -195,7 +195,7 @@ test('班先切右邊再切左邊都算對應嗰條縫', () => {
   assert.equal(applyCutResult(partial.run, g, left).feedback, 'hit');
 });
 
-test('全包圍沿內框虛線一邊切算中；上包下唔使切底邊', () => {
+test('包圍要切齊每一條白縫；一筆連住掃過都算', () => {
   const box = { x: 200, y: 220, r: 800, b: 820 };
   const line = (a: { x: number; y: number }, b: { x: number; y: number }) => {
     const pts = [];
@@ -207,11 +207,37 @@ test('全包圍沿內框虛線一邊切算中；上包下唔使切底邊', () =>
   };
   const full = enclosureCutEdges('ENCLOSED', '回', box);
   assert.equal(full.length, 4);
-  assert.equal(evaluateEnclosureEdges(line({ x: 230, y: 184 }, { x: 770, y: 184 }), full).kind, 'accept');
+  const top = evaluateEnclosureEdges(line({ x: 230, y: 184 }, { x: 770, y: 184 }), full);
+  assert.equal(top.kind, 'accept');
+  if (top.kind === 'accept') assert.deepEqual(top.cutIds, ['encl-top']);
   const semi = enclosureCutEdges('SEMI', '問', box);
   assert.equal(semi.length, 3);
-  assert.equal(evaluateEnclosureEdges(line({ x: 240, y: 184 }, { x: 760, y: 184 }), semi).kind, 'accept');
+  const semiTop = evaluateEnclosureEdges(line({ x: 240, y: 184 }, { x: 760, y: 184 }), semi);
+  assert.equal(semiTop.kind, 'accept');
+  if (semiTop.kind === 'accept') assert.deepEqual(semiTop.cutIds, ['encl-top']);
   assert.equal(evaluateEnclosureEdges(line({ x: 500, y: 400 }, { x: 500, y: 700 }), semi).kind, 'retry');
+  const openRight = enclosureCutEdges('SEMI', '區', box);
+  assert.equal(openRight.length, 3);
+  assert.equal(evaluateEnclosureEdges(line({ x: 836, y: 250 }, { x: 836, y: 790 }), openRight).kind, 'retry');
+
+  const g = catalog['回']!;
+  const run = createDojoRun(8, ['回']);
+  const step = applyCutResult(run, g, top, full.length);
+  assert.equal(step.feedback, 'partial');
+  assert.equal(step.message, '還差三刀！');
+
+  const loop = [
+    { x: 164, y: 820 },
+    { x: 164, y: 184 },
+    { x: 836, y: 184 },
+    { x: 836, y: 856 },
+    { x: 164, y: 856 },
+  ];
+  const all = evaluateEnclosureEdges(loop, full);
+  assert.equal(all.kind, 'accept');
+  if (all.kind === 'accept') assert.deepEqual(all.cutIds, ['encl-top', 'encl-bottom', 'encl-left', 'encl-right']);
+  assert.equal(applyCutResult(run, g, all, full.length).feedback, 'hit');
+  assert.equal(evaluateEnclosureEdges(line({ x: 230, y: 184 }, { x: 770, y: 184 }), full, ['encl-top']).kind, 'ignore');
 });
 
 test('關卡標題對齊 DOJO_LEVELS', () => {

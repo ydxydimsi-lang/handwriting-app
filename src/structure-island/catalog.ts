@@ -190,7 +190,7 @@ export const STRUCTURE_LEVELS: Record<number, { title: string; rule: string; wor
     { char: '翼', structure: '上中下', cuts: 2, parts: ['羽', '田', '共'] },
     { char: '籃', structure: '上中下', cuts: 2, parts: ['竹', '監', '皿'] },
   ]},
-  7: { title: '第 7 關：認識半包圍', rule: '半包圍結構：一刀切開內外部件！', words: [
+  7: { title: '第 7 關：認識半包圍', rule: '半包圍結構：沿白縫每一邊都要切到！', words: [
     { char: '同', structure: '半包圍', cuts: 1, parts: ['冂', '一口'], isCore: true },
     { char: '問', structure: '半包圍', cuts: 1, parts: ['門', '口'], isCore: true },
     { char: '開', structure: '半包圍', cuts: 1, parts: ['門', '开'], isCore: true },
@@ -203,7 +203,7 @@ export const STRUCTURE_LEVELS: Record<number, { title: string; rule: string; wor
     { char: '區', structure: '半包圍', cuts: 1, parts: ['匚', '品'] },
     { char: '匹', structure: '半包圍', cuts: 1, parts: ['匚', '儿'] },
   ]},
-  8: { title: '第 8 關：認識全包圍', rule: '全包圍結構：一刀將裡面的字挑出來！', words: [
+  8: { title: '第 8 關：認識全包圍', rule: '全包圍結構：上、下、左、右都要切到！', words: [
     { char: '回', structure: '全包圍', cuts: 1, parts: ['囗', '口'], isCore: true },
     { char: '園', structure: '全包圍', cuts: 1, parts: ['囗', '袁'], isCore: true },
     { char: '國', structure: '全包圍', cuts: 1, parts: ['囗', '或'], isCore: true },
@@ -488,7 +488,7 @@ const TUNED: Record<string, ReturnType<typeof LR> | ReturnType<typeof TB> | Retu
   跳: LR('跳', 360, V(360)),
   早: TB('早', 563),
   爸: TB('爸', 477),
-  星: TB('星', 400),
+  星: TB('星', 430),
   男: TB('男', 515),
   字: TB('字', 320, [p(65, 350), p(220, 315), p(780, 315), p(935, 350)]),
   花: TB('花', 307),
