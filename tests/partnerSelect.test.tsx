@@ -19,7 +19,7 @@ import {
   confirmLabel,
   fitPartnerStage,
 } from '../src/shell/partnerSelect';
-import { PartnerSelect } from '../src/shell/PartnerSelect';
+import { PartnerSelect } from '../src/shell/PartnerSelect.tsx';
 import { SPIRIT_IDS, chooseStarter, defaultSave } from '../src/progression';
 import { test, section, summary } from './harness';
 

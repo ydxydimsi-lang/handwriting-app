@@ -183,6 +183,41 @@ function bestGapSeam(
   return bestMin(prof, runStart, runEnd);
 }
 
+/**
+ * 上下縫：唔好落喺部件中間一條幼白縫（例如「念」的今字中空）。
+ * 用一小段平均墨水搵最闊嘅低谷，再取谷底中間。
+ */
+function bestSmoothSeam(prof: number[], lo: number, hi: number): number {
+  lo = Math.max(1, Math.round(lo));
+  hi = Math.min(SLICE_SIZE - 2, Math.round(hi));
+  const win = Math.max(4, Math.round((hi - lo) * 0.12));
+  const smooth = (y: number) => {
+    let s = 0;
+    let n = 0;
+    for (let k = y - win; k <= y + win; k++) {
+      if (k < 0 || k >= prof.length) continue;
+      s += prof[k]!;
+      n++;
+    }
+    return n ? s / n : Infinity;
+  };
+  let bestY = lo;
+  let best = Infinity;
+  for (let y = lo; y <= hi; y++) {
+    const v = smooth(y);
+    if (v < best) {
+      best = v;
+      bestY = y;
+    }
+  }
+  const floor = best * 1.08 + 1;
+  let a = bestY;
+  let b = bestY;
+  while (a > lo && smooth(a - 1) <= floor) a--;
+  while (b < hi && smooth(b + 1) <= floor) b++;
+  return Math.round((a + b) / 2);
+}
+
 function bestMin(prof: number[], lo: number, hi: number): number {
   lo = Math.max(1, Math.round(lo));
   hi = Math.min(SLICE_SIZE - 2, Math.round(hi));
@@ -704,7 +739,8 @@ function assignPartsBySeeds(
 }
 
 export function createSlicedCharacterImages(glyph: GlyphDef, splitRatio?: number): SlicedCharacterImages {
-  const key = glyph.char + '|' + glyph.structure + '|' + (splitRatio ?? '') + '|t437-gutter';
+  if (glyph.strokes?.length && glyph.zones?.length) return createFromStrokes(glyph);
+  const key = glyph.char + '|' + glyph.structure + '|' + (splitRatio ?? '') + '|t438-tb-seam';
   const hit = cache.get(key);
   if (hit) return hit;
 
@@ -800,10 +836,12 @@ export function createSlicedCharacterImages(glyph: GlyphDef, splitRatio?: number
     cuts.push(Math.round(rect.x + rect.w / 2));
   } else if (structure === 'TB') {
     const prof = profile(d, 'horizontal', ink);
-    const cut = bestMin(prof, ink.y0 + H * 0.32, ink.y0 + H * 0.68);
+    const cut = bestSmoothSeam(prof, ink.y0 + H * 0.32, ink.y0 + H * 0.68);
     cuts.push(cut);
-    partAImg = exportMasked(data, (_x, y) => y < cut);
-    partBImg = exportMasked(data, (_x, y) => y >= cut);
+    const votes = gapVotes(d, 'horizontal', ink);
+    const owner = assignPartsBySeeds(d, 'horizontal', [cut], ink, votes, glyph.char);
+    partAImg = exportMasked(data, (x, y) => owner[y * SLICE_SIZE + x] === 1);
+    partBImg = exportMasked(data, (x, y) => owner[y * SLICE_SIZE + x] === 2);
   } else if (structure === 'LR') {
     const prof = profile(d, 'vertical', ink);
     const cut = bestMin(prof, ink.x0 + W * 0.28, ink.x0 + W * 0.68);
@@ -865,6 +903,77 @@ export function createSlicedCharacterImages(glyph: GlyphDef, splitRatio?: number
 
   const result: SlicedCharacterImages = {
     fullImg, partAImg, partBImg, partCImg, axis, cuts, pinCutX, innerRect, gutterEdges,
+    ink: { x0: ink.x0, y0: ink.y0, x1: ink.x1, y1: ink.y1 },
+  };
+  cache.set(key, result);
+  return result;
+}
+
+/* ---------------- 香港筆畫字形：按部件筆畫切開（唔再靠系統字型同像素估縫） ---------------- */
+
+const STROKE_INK = '#1a120c';
+
+function drawStrokeGroup(strokes: string[], ids: number[] | null): { canvas: HTMLCanvasElement; data: ImageData } {
+  const canvas = newCanvas();
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  ctx.clearRect(0, 0, SLICE_SIZE, SLICE_SIZE);
+  ctx.fillStyle = STROKE_INK;
+  const k = SLICE_SIZE / 1024;
+  // MMAH：1024 em，y 向上，基線 900 → 畫面 (x, 900 - y)
+  ctx.setTransform(k, 0, 0, -k, 0, 900 * k);
+  for (const i of ids ?? strokes.map((_, n) => n)) {
+    const d = strokes[i];
+    if (d) ctx.fill(new Path2D(d));
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const img = ctx.getImageData(0, 0, SLICE_SIZE, SLICE_SIZE);
+  // 同舊版一樣硬邊（像素風）
+  for (let i = 0; i < img.data.length; i += 4) img.data[i + 3] = img.data[i + 3]! > 110 ? 255 : 0;
+  ctx.putImageData(img, 0, 0);
+  return { canvas, data: img };
+}
+
+function createFromStrokes(glyph: GlyphDef): SlicedCharacterImages {
+  const key = glyph.char + '|hk-strokes';
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const strokes = glyph.strokes!;
+  const zones = (glyph.zones ?? []).filter((z) => !z.disabled);
+  const full = drawStrokeGroup(strokes, null);
+  const ink = inkBox(full.data.data);
+  const parts = glyph.parts.map((p) => drawStrokeGroup(strokes, p.strokeIds ?? []));
+  const url = (i: number) => parts[i]?.canvas.toDataURL('image/png');
+  const S = SLICE_SIZE;
+  const structure = glyph.structure;
+  const pos = (id: string) => {
+    const z = zones.find((q) => q.id === id);
+    return z ? Math.round(z.position * S) : undefined;
+  };
+  let cuts: number[] = [];
+  let pinCutX: number | undefined;
+  let innerRect: InnerRect | undefined;
+  let gutterEdges: { x: number; y: number }[][] | undefined;
+  if (structure === 'SEMI' || structure === 'ENCLOSED') {
+    const b = inkBox(parts[1]!.data.data);
+    innerRect = { x: b.x0, y: b.y0, w: b.x1 - b.x0, h: b.y1 - b.y0 };
+    gutterEdges = zones.map((z) => z.path.map(([x, y]) => ({ x: x * S, y: y * S })));
+    cuts = [Math.round(innerRect.x + innerRect.w / 2)];
+  } else if (structure === 'PIN') {
+    cuts = [pos('top-bottom') ?? S / 2];
+    pinCutX = pos('bottom-left-right');
+  } else {
+    cuts = zones.map((z) => Math.round(z.position * S)).sort((a, b) => a - b);
+  }
+  const result: SlicedCharacterImages = {
+    fullImg: full.canvas.toDataURL('image/png'),
+    partAImg: url(0)!,
+    partBImg: url(1)!,
+    partCImg: parts.length > 2 ? url(2) : undefined,
+    axis: sliceAxisFor(structure),
+    cuts,
+    pinCutX,
+    innerRect,
+    gutterEdges,
     ink: { x0: ink.x0, y0: ink.y0, x1: ink.x1, y1: ink.y1 },
   };
   cache.set(key, result);

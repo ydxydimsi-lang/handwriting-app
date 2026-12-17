@@ -1,0 +1,6 @@
+{
+  "touchTargetMinPx": 56,
+  "slashTolerance": 0.09,
+  "slashWidth": 0.09,
+  "note": "學前（K1–K3）手指容許。切縫座標一律 0 到 1。"
+}

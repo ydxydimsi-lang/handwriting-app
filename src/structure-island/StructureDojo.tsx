@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
-  ADULT_EXTRA_CHARS,
   ALL_STRUCTURES,
   buildAdultLevel,
   buildCatalog,
@@ -15,9 +14,6 @@ import {
   advanceQuestion,
   applyCutResult,
   createDojoRun,
-  enclosureCutEdges,
-  evaluateCut,
-  evaluateEnclosureEdges,
   type DojoRun,
 } from './cutEngine';
 import { STRUCTURE_COPY } from './copy';
@@ -37,6 +33,10 @@ import {
 import { SamuraiSlashSprite } from './SamuraiSlashSprite';
 import { createSlicedCharacterImages, SLICE_SIZE, type SlicedCharacterImages } from './slicedCharacter';
 import { spiritName } from '../progression';
+import { BattleFrame } from '../components/BattleFrame';
+import { CanvasStage, clientToNorm, fittedContainRect, type NormPoint } from '../core/CanvasStage';
+import { requiredCuts, zoneProgress } from '../islands/01-structure-dojo/cutZones';
+import { judgeSlash } from '../islands/01-structure-dojo/slashJudge';
 import { DojoSlashFx, type SlashFxEvent } from './DojoSlashFx';
 
 type View = 'levels' | 'play' | 'adult';
@@ -84,11 +84,11 @@ const GLYPH_FILL = 0.9;
 
 interface GlyphBox { x: number; y: number; w: number; h: number }
 
-function paperBox(scroll: DOMRect, img: DOMRect): GlyphBox {
-  const px = (img.left - scroll.left) + SCROLL_PAPER.l * img.width;
-  const py = (img.top - scroll.top) + SCROLL_PAPER.t * img.height;
-  const pw = SCROLL_PAPER.w * img.width;
-  const ph = SCROLL_PAPER.h * img.height;
+function paperBoxFromFitted(fitted: GlyphBox): GlyphBox {
+  const px = fitted.x + SCROLL_PAPER.l * fitted.w;
+  const py = fitted.y + SCROLL_PAPER.t * fitted.h;
+  const pw = SCROLL_PAPER.w * fitted.w;
+  const ph = SCROLL_PAPER.h * fitted.h;
   return {
     x: px + pw * PAPER_INSET,
     y: py + ph * PAPER_INSET,
@@ -146,42 +146,20 @@ function orderedCuts(slice: SlicedCharacterImages): number[] {
 }
 
 function seamPxForTask(glyph: GlyphDef, slice: SlicedCharacterImages, taskIndex: number): number | null {
+  const id = glyph.tasks[taskIndex]?.id;
+  const z = glyph.zones?.find((q) => q.id === id);
+  if (z) return z.position * SLICE_SIZE;
   if (glyph.structure === 'PIN' && taskIndex === 1 && slice.pinCutX != null) return slice.pinCutX;
   const cuts = orderedCuts(slice);
   if (!cuts.length) return null;
   return cuts[Math.min(taskIndex, cuts.length - 1)] ?? null;
 }
 
-/** 判定線改跟畫面上嘅空白縫，左縫對左、右縫對右，唔好用同輪廓錯開嘅舊座標。 */
-function glyphOnVisualSeam(glyph: GlyphDef, slice: SlicedCharacterImages | null): GlyphDef {
-  if (!slice || glyph.structure === 'SEMI' || glyph.structure === 'ENCLOSED') return glyph;
-  const tasks = glyph.tasks.map((task, i) => {
-    const cut = seamPxForTask(glyph, slice, i);
-    if (cut == null) return task;
-    const v = (cut / SLICE_SIZE) * 1000;
-    const vertical = glyph.structure === 'PIN' ? i === 1 : slice.axis === 'vertical';
-    const line = vertical
-      ? [{ x: v, y: 60 }, { x: v, y: 940 }]
-      : [{ x: 60, y: v }, { x: 940, y: v }];
-    return { ...task, line };
-  });
-  return { ...glyph, tasks };
-}
-
+/** 包圍字：字庫內外框縫（香港筆畫自動計），提示線用。 */
 function enclosureEdgesForSlice(glyph: GlyphDef, slice: SlicedCharacterImages | null) {
   if (glyph.structure !== 'SEMI' && glyph.structure !== 'ENCLOSED') return [];
   const u = (px: number) => (px / SLICE_SIZE) * 1000;
-  if (slice?.gutterEdges?.length) {
-    return slice.gutterEdges.map((line) => line.map((p) => ({ x: u(p.x), y: u(p.y) })));
-  }
-  const rect = slice?.innerRect;
-  if (!rect) return [];
-  return enclosureCutEdges(glyph.structure, glyph.char, {
-    x: u(rect.x),
-    y: u(rect.y),
-    r: u(rect.x + rect.w),
-    b: u(rect.y + rect.h),
-  });
+  return (slice?.gutterEdges ?? []).map((line) => line.map((p) => ({ x: u(p.x), y: u(p.y) })));
 }
 
 function seamStyle(cut: number, axis: 'vertical' | 'horizontal', box: GlyphBox): CSSProperties {
@@ -194,8 +172,8 @@ function seamStyle(cut: number, axis: 'vertical' | 'horizontal', box: GlyphBox):
 
 const SLICE_TEST_CHARS: { char: string; structure: StructureKind; label: string }[] = [
   { char: '他', structure: 'LR', label: '左右' },
-  { char: '思', structure: 'TB', label: '上下' },
-  { char: '樹', structure: 'LMR', label: '左中右' },
+  { char: '英', structure: 'TB', label: '上下' },
+  { char: '班', structure: 'LMR', label: '左中右' },
   { char: '做', structure: 'LMR', label: '左中右' },
   { char: '街', structure: 'LMR', label: '左中右' },
   { char: '高', structure: 'TMB', label: '上中下' },
@@ -243,9 +221,17 @@ const previewLocked = typeof window !== 'undefined' && new URLSearchParams(windo
 export function StructureDojo({
   save,
   onBackToMap,
+  slashTolerance = 0.09,
+  onHitMonster,
+  onPlayerHurt,
+  onStageClear,
 }: {
   save: SaveData;
   onBackToMap: () => void;
+  slashTolerance?: number;
+  onHitMonster?: () => void;
+  onPlayerHurt?: () => void;
+  onStageClear?: () => void;
 }) {
   const catalog = useMemo(() => buildCatalog(), []);
   const [view, setView] = useState<View>('levels');
@@ -271,6 +257,7 @@ export function StructureDojo({
   const [locked, setLocked] = useState(false);
   const [fxEvent, setFxEvent] = useState<SlashFxEvent | null>(null);
   const [fxKey, setFxKey] = useState(0);
+  const [trail, setTrail] = useState<NormPoint[]>([]);
   const [stageSize, setStageSize] = useState({ w: 800, h: 500 });
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -280,6 +267,7 @@ export function StructureDojo({
   const [glyphBox, setGlyphBox] = useState<GlyphBox | null>(null);
   const drawing = useRef(false);
   const pointsRef = useRef<{ x: number; y: number }[]>([]);
+  const trailRef = useRef<NormPoint[]>([]);
   const pendingHit = useRef<{
     next: DojoRun;
     feedback: 'hit' | 'partial';
@@ -301,9 +289,9 @@ export function StructureDojo({
     const img = scroll?.querySelector('img.structure-dojo-scroll-img');
     if (!scroll || !(img instanceof HTMLImageElement)) return;
     const s = scroll.getBoundingClientRect();
-    const r = img.getBoundingClientRect();
-    if (r.width < 8 || r.height < 8) return;
-    paperRef.current = paperBox(s, r);
+    if (s.width < 8 || s.height < 8) return;
+    const fitted = fittedContainRect(s.width, s.height, img.naturalWidth || 2048, img.naturalHeight || 2048);
+    paperRef.current = paperBoxFromFitted(fitted);
     const frame = sharedGlyphFrame(paperRef.current);
     glyphBoxRef.current = frame;
     setGlyphBox(frame);
@@ -367,24 +355,26 @@ export function StructureDojo({
     if (!el) return null;
     const r = el.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return null;
-    const cssX = clientX - r.left;
-    const cssY = clientY - r.top;
+    const canvas = el.querySelector('canvas');
+    const norm = clientToNorm(clientX, clientY, r, canvas instanceof HTMLCanvasElement ? canvas : null);
     const box = glyphBoxRef.current;
     if (box && box.w > 0 && box.h > 0) {
       return {
-        cssX,
-        cssY,
-        x1000: ((cssX - box.x) / box.w) * 1000,
-        y1000: ((cssY - box.y) / box.h) * 1000,
+        norm,
+        cssX: norm.normX * r.width,
+        cssY: norm.normY * r.height,
+        x1000: ((norm.normX * r.width - box.x) / box.w) * 1000,
+        y1000: ((norm.normY * r.height - box.y) / box.h) * 1000,
         w: r.width,
         h: r.height,
       };
     }
     return {
-      cssX,
-      cssY,
-      x1000: (cssX / r.width) * 1000,
-      y1000: (cssY / r.height) * 1000,
+      norm,
+      cssX: norm.normX * r.width,
+      cssY: norm.normY * r.height,
+      x1000: norm.normX * 1000,
+      y1000: norm.normY * 1000,
       w: r.width,
       h: r.height,
     };
@@ -415,8 +405,8 @@ export function StructureDojo({
     if (!pt) return;
     drawing.current = true;
     pointsRef.current = [{ x: pt.x1000, y: pt.y1000 }];
-    setFxEvent({ kind: 'trail', points: [pointToStage({ x: pt.x1000, y: pt.y1000 })] });
-    setFxKey((k) => k + 1);
+    trailRef.current = [pt.norm];
+    setTrail(trailRef.current.slice());
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -426,8 +416,8 @@ export function StructureDojo({
     const last = pointsRef.current[pointsRef.current.length - 1];
     if (last && Math.hypot(pt.x1000 - last.x, pt.y1000 - last.y) < 2) return;
     pointsRef.current.push({ x: pt.x1000, y: pt.y1000 });
-    setFxEvent({ kind: 'trail', points: pointsRef.current.map(pointToStage) });
-    setFxKey((k) => k + 1);
+    trailRef.current = [...trailRef.current, pt.norm];
+    setTrail(trailRef.current.slice());
   };
 
   const triggerSplit = useCallback(() => {
@@ -448,10 +438,12 @@ export function StructureDojo({
     if (fb === 'hit') {
       setHitPhase('split');
       setSliced(true);
+      onHitMonster?.();
     }
+    const multiEdge = g.structure === 'SEMI' || g.structure === 'ENCLOSED';
     setShowBanner(true);
-    setBannerText(fb === 'hit' ? g.structureNameZh + '：一刀切！' : message);
-    if (fb === 'partial') setBannerText('還差一刀！');
+    setBannerText(fb === 'hit' ? g.structureNameZh + (multiEdge ? '：切開了！' : '：一刀切！') : message);
+    if (fb === 'partial') setBannerText(message);
 
     const box = glyphBoxRef.current;
     const slice = sliceRef.current;
@@ -483,7 +475,10 @@ export function StructureDojo({
         const advanced = advanceQuestion(next);
         setRun(advanced);
         resetCharVisual();
-        if (advanced.complete) setBannerText(STRUCTURE_COPY.complete);
+        if (advanced.complete) {
+          setBannerText(STRUCTURE_COPY.complete);
+          onStageClear?.();
+        }
       }, 680);
     } else {
       // partial: keep persistent slash, unlock for second cut after anim
@@ -495,27 +490,21 @@ export function StructureDojo({
         pendingHit.current = null;
       }, 450);
     }
-  }, [levelMeta?.rule, resetCharVisual]);
+  }, [levelMeta?.rule, onHitMonster, onStageClear, resetCharVisual]);
 
   const finishStroke = () => {
     if (!drawing.current || !run || !glyph || !q) return;
     drawing.current = false;
+    trailRef.current = [];
+    setTrail([]);
     const pts = focusStroke(pointsRef.current);
-    let result = evaluateCut(
-      pts,
-      activeGlyph?.char === glyph.char ? glyphOnVisualSeam(glyph, sliceRef.current) : glyph,
-      q.accepted,
-    );
-    if (result.kind !== 'accept' && result.kind !== 'ignore' && result.kind !== 'blocked') {
-      const edges = enclosureEdgesForSlice(glyph, sliceRef.current);
-      if (edges.length) {
-        const along = evaluateEnclosureEdges(pts, edges);
-        if (along.kind === 'accept') result = along;
-      }
-    }
-    const applied = applyCutResult(run, glyph, result);
+    // 規格判定：感應帶 ×1.4（上限 0.15）、±30°、劃線中點、最近而未完成嘅縫優先
+    const zones = (glyph.zones ?? []).map((z) => ({ ...z, tolerance: Math.max(z.tolerance, slashTolerance) }));
+    const result = judgeSlash(pts, zones, q.accepted);
+    const applied = applyCutResult(run, glyph, result, requiredCuts(glyph.char));
 
     if (applied.feedback === 'miss') {
+      onPlayerHurt?.();
       setShake(true);
       setShowBanner(true);
       setBannerText(applied.message);
@@ -687,7 +676,7 @@ export function StructureDojo({
               </label>
             ))}
           </fieldset>
-          <p className="structure-dojo-adult-extra">進階字庫含：{ADULT_EXTRA_CHARS.join('、')}</p>
+          <p className="structure-dojo-adult-extra">字庫共 {Object.keys(catalog).length} 字（香港筆畫字形，切縫按部件自動計算）</p>
           <div className="structure-dojo-adult-actions">
             <label className="structure-dojo-check">
               題數
@@ -817,7 +806,7 @@ export function StructureDojo({
           </div>
 
           {/* 舞台：左精靈＋名牌 | 中捲軸 | 右怪物＋名牌 */}
-          <div ref={stageRef} className="structure-dojo-stage structure-dojo-stage-ref">
+          <BattleFrame stageRef={stageRef} className="structure-dojo-stage structure-dojo-stage-ref">
             <div className="structure-dojo-side structure-dojo-hero-side">
               <SamuraiSlashSprite
                 spiritId={spiritId}
@@ -837,14 +826,18 @@ export function StructureDojo({
               </div>
             </div>
 
-            <div
+            <CanvasStage
               ref={scrollRef}
               className={`structure-dojo-scroll-stage ${shake ? 'is-shake' : ''} ${showSplit ? 'is-sliced' : ''}`}
+              ariaLabel={glyph ? `已切 ${zoneProgress(q?.accepted ?? [], glyph.tasks.map((t) => t.id)).filter(Boolean).length} 刀` : undefined}
+              points={trail}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={finishStroke}
               onPointerCancel={() => {
                 drawing.current = false;
+                trailRef.current = [];
+                setTrail([]);
               }}
             >
               {!showSplit ? (
@@ -951,7 +944,7 @@ export function StructureDojo({
                   </div>
                 </div>
               )}
-            </div>
+            </CanvasStage>
 
             <div
               className={`structure-dojo-side structure-dojo-monster-side ${monsterGone ? 'is-gone' : ''}`}
@@ -966,7 +959,7 @@ export function StructureDojo({
             </div>
 
             <DojoSlashFx width={stageSize.w} height={stageSize.h} event={fxEvent} eventKey={fxKey} />
-          </div>
+          </BattleFrame>
 
           {/* 底中央：結構名橫幅（切中先顯示）；唔重複頂部提示 */}
           <div className="structure-dojo-hud-bottom">

@@ -17,7 +17,7 @@ export const CUT_METRICS = {
 export const HINT_AFTER_MISSES = 2; // 用戶規格：一律連續切錯 2 次
 
 export type CutResult =
-  | { kind: 'accept'; cutId: string }
+  | { kind: 'accept'; cutId: string; cutIds?: string[] }
   | { kind: 'retry'; reason: string }
   | { kind: 'ignore'; reason: string }
   | { kind: 'blocked'; reason: string };
@@ -249,12 +249,63 @@ export function enclosureCutEdges(
   return [top, left, right];
 }
 
-/** 一刀沿虛線任何一邊穿過，都算切開外框同裡面。 */
-export function evaluateEnclosureEdges(points: Pt[], edges: Pt[][]): CutResult {
-  if (!edges.length) return { kind: 'retry', reason: 'no-task' };
+/** 橫線由上至下叫上、下；直線由左至右叫左、右。右開口只有左邊一條直線。 */
+export function labelEnclosureEdges(edges: Pt[][]): { id: string; line: Pt[] }[] {
+  const horiz: Pt[][] = [];
+  const vert: Pt[][] = [];
+  for (const line of edges) {
+    if (line.length < 2) continue;
+    const a = line[0]!;
+    const b = line[line.length - 1]!;
+    if (Math.abs(b.x - a.x) >= Math.abs(b.y - a.y)) horiz.push(line);
+    else vert.push(line);
+  }
+  const mid = (line: Pt[], axis: 'x' | 'y') =>
+    (line[0]![axis] + line[line.length - 1]![axis]) / 2;
+  horiz.sort((a, b) => mid(a, 'y') - mid(b, 'y'));
+  vert.sort((a, b) => mid(a, 'x') - mid(b, 'x'));
+  const out: { id: string; line: Pt[] }[] = [];
+  if (horiz[0]) out.push({ id: 'encl-top', line: horiz[0] });
+  if (horiz.length > 1) out.push({ id: 'encl-bottom', line: horiz[horiz.length - 1]! });
+  if (vert[0]) out.push({ id: 'encl-left', line: vert[0] });
+  if (vert.length > 1) out.push({ id: 'encl-right', line: vert[vert.length - 1]! });
+  return out;
+}
+
+function clipNearSegment(points: Pt[], line: Pt[], radius: number): Pt[] {
+  const a = line[0]!;
+  const b = line[line.length - 1]!;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  const near = (pt: Pt) => {
+    const t = len2 ? Math.max(0, Math.min(1, ((pt.x - a.x) * dx + (pt.y - a.y) * dy) / len2)) : 0;
+    return Math.hypot(pt.x - a.x - t * dx, pt.y - a.y - t * dy) <= radius;
+  };
+  let best: Pt[] = [];
+  let cur: Pt[] = [];
+  const keep = () => {
+    if (cur.length > best.length) best = cur;
+    cur = [];
+  };
+  for (const pt of points) {
+    if (near(pt)) cur.push(pt);
+    else keep();
+  }
+  keep();
+  return best.length >= 2 ? best : points;
+}
+
+/**
+ * 每一條白縫都要切到。一筆可以連住掃過幾條；今次新切到的縫放在 cutIds。
+ * 連筆時只取貼住該邊的一段，避免折返經過另一邊時把這條縫判歪。
+ */
+export function evaluateEnclosureEdges(points: Pt[], edges: Pt[][], accepted: string[] = []): CutResult {
+  const labeled = labelEnclosureEdges(edges);
+  if (!labeled.length) return { kind: 'retry', reason: 'no-task' };
   const loose: CutTask = {
     id: 'outer-inner',
-    line: edges[0]!,
+    line: labeled[0]!.line,
     groups: [],
     forbidden: [],
     allowedBridges: [],
@@ -264,13 +315,26 @@ export function evaluateEnclosureEdges(points: Pt[], edges: Pt[][]): CutResult {
     maxDeviation: 150,
     inRatio: 0.5,
     detour: 2.8,
-    tail: 340,
+    tail: 8000,
   };
-  for (const line of edges) {
-    const scored = routeEvaluation(points, { ...loose, line });
-    if (scored.pass) return { kind: 'accept', cutId: 'outer-inner' };
+  const hit: string[] = [];
+  for (const edge of labeled) {
+    const scored = routeEvaluation(clipNearSegment(points, edge.line, loose.maxDeviation), {
+      ...loose,
+      id: edge.id,
+      line: edge.line,
+    });
+    if (scored.pass) hit.push(edge.id);
   }
+  const fresh = hit.filter((id) => !accepted.includes(id));
+  if (fresh.length) return { kind: 'accept', cutId: fresh[0]!, cutIds: fresh };
+  if (hit.length) return { kind: 'ignore', reason: 'already-cut' };
   return { kind: 'retry', reason: 'corridor' };
+}
+
+function remainKnife(n: number): string {
+  const word = ['', '一', '兩', '三', '四'][n];
+  return `還差${word ?? n}刀！`;
 }
 
 export type QuestionState = {
@@ -303,6 +367,7 @@ export function applyCutResult(
   run: DojoRun,
   glyph: GlyphDef,
   result: CutResult,
+  requiredCuts?: number,
 ): { run: DojoRun; feedback: 'hit' | 'miss' | 'partial' | 'ignore'; message: string } {
   const next: DojoRun = {
     ...run,
@@ -324,8 +389,10 @@ export function applyCutResult(
     };
   }
   // accept
-  if (!q.accepted.includes(result.cutId)) q.accepted.push(result.cutId);
-  if (q.accepted.length >= glyph.tasks.length) {
+  const ids = result.cutIds?.length ? result.cutIds : [result.cutId];
+  for (const id of ids) if (!q.accepted.includes(id)) q.accepted.push(id);
+  const need = requiredCuts && requiredCuts > 0 ? requiredCuts : glyph.tasks.length;
+  if (q.accepted.length >= need) {
     q.done = true;
     const allDone = next.questions.every((qq) => qq.done);
     if (allDone) {
@@ -342,7 +409,7 @@ export function applyCutResult(
   return {
     run: next,
     feedback: 'partial',
-    message: '還有一處要分開。',
+    message: remainKnife(need - q.accepted.length),
   };
 }
 

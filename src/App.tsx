@@ -33,7 +33,7 @@ import { PartnerSelect } from './shell/PartnerSelect.tsx';
 import { EntryFlow } from './shell/EntryFlow';
 import { ProfileHub, type HubDest } from './shell/ProfileHub';
 import { WorldMap } from './WorldMap.tsx';
-import { StructureDojo } from './structure-island';
+import { StructureDojoPlugin } from './islands/01-structure-dojo/StructureDojoPlugin';
 import { MapToolbar } from './shell/MapToolbar';
 import { utilityBackScreen, type UtilityOrigin, type MapUtility } from './shell/mapNavigation';
 import { SealAlbumPage } from './SealAlbumPage';
@@ -364,7 +364,7 @@ function App() {
   if (screen === 'structure') {
     return (
       <>
-        <StructureDojo save={save} onBackToMap={goMap} />
+        <StructureDojoPlugin save={save} onBackToMap={goMap} />
         <div className="shell-chrome-tr" role="toolbar" aria-label="畫面工具列">
           <FullscreenToggleButton />
         </div>

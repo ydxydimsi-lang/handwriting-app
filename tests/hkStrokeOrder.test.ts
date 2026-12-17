@@ -21,6 +21,7 @@ import {
 } from '../src/hkStrokeOrder.ts';
 import { LEVELS } from '../src/levels.ts';
 import { CUSTOM_GUIDES } from '../src/shapes.ts';
+import { BANK_CHARACTERS } from '../src/islands/01-structure-dojo/cutZones.ts';
 import { mmahToCanvas, scoreHandwriting, strokeLength, type StrokePoints } from '../src/scoring.ts';
 import { assessHandwriting } from '../src/diagnostics.ts';
 
@@ -28,7 +29,7 @@ const require = createRequire(import.meta.url);
 const dataDir = dirname(require.resolve('hanzi-writer-data/package.json'));
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const mmah = (c: string): CharJson => JSON.parse(readFileSync(join(dataDir, `${c}.json`), 'utf8')) as CharJson;
-const hk = (c: string): CharJson => applyHkOverride(c, mmah(c));
+const hk = (c: string): CharJson => applyHkOverride(c, bundledGlyph(c) ?? mmah(c));
 const canvasStrokes = (j: CharJson): StrokePoints[] => mmahToCanvas(j.medians);
 
 const appChars = [...new Set(LEVELS.flatMap((l) => l.items))].filter((c) => !(c in CUSTOM_GUIDES));
@@ -84,8 +85,9 @@ test(`字庫 ${appChars.length} 個字全部有 hkStrokeOrder entry`, () => {
   const missing = appChars.filter((c) => !entries[c]);
   assert.deepEqual(missing, []);
 });
-test('hkStrokeOrder 冇多餘 (唔喺字庫) 嘅字', () => {
-  assert.deepEqual(Object.keys(entries).filter((c) => !appChars.includes(c)), []);
+test('hkStrokeOrder 冇多餘 (唔喺字庫或結構島字庫) 嘅字', () => {
+  const allowed = new Set([...appChars, ...BANK_CHARACTERS.map((c) => c.char)]);
+  assert.deepEqual(Object.keys(entries).filter((c) => !allowed.has(c)), []);
 });
 {
   const pending = appChars.filter((c) => entries[c]?.status !== 'verified');
@@ -106,6 +108,11 @@ test('花 / 警 / 遊 用內置 AnimCJK 字形 (8 / 20 / 13 筆)', () => {
     assert.equal(j.strokes.length, j.medians.length);
     assert.notEqual(j.medians.length, mmah(c).medians.length, `${c} 筆數應同 MMAH 唔同`);
   }
+});
+test('説：內置 AnimCJK 繁體字形 (14 筆)', () => {
+  const base = bundledGlyph('説');
+  assert.ok(base);
+  assert.equal(applyHkOverride('説', base).strokes.length, 14);
 });
 test('冇覆蓋嘅字原封不動', () => {
   for (const c of ['十', '口', '明', '媽', '讀']) {
@@ -158,7 +165,7 @@ test('贏：下半部先中間 (7–13)、再左 (14–17)、後右 (18–20)', 
   const right = relX(s, [18, 19, 20]);
   assert.ok(left < mid && mid < right, `${left} ${mid} ${right}`);
 });
-for (const c of ['葉', '藍', '藥', '花', '警']) {
+for (const c of ['葉', '藍', '藥', '花', '警', '英', '茶', '菜']) {
   test(`${c}：艹 = 橫、豎、橫、豎`, () => {
     const s = canvasStrokes(hk(c));
     assert.ok(isHorizontal(s[0]) && isVertical(s[1]) && isHorizontal(s[2]) && isVertical(s[3]));
