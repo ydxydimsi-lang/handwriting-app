@@ -36,7 +36,7 @@ import { spiritName } from '../progression';
 import { BattleFrame } from '../components/BattleFrame';
 import { CanvasStage, clientToNorm, fittedContainRect, type NormPoint } from '../core/CanvasStage';
 import { requiredCuts, zoneProgress } from '../islands/01-structure-dojo/cutZones';
-import { judgeSlash } from '../islands/01-structure-dojo/slashJudge';
+import { judgeEnclosure, judgeSlash } from '../islands/01-structure-dojo/slashJudge';
 import { DojoSlashFx, type SlashFxEvent } from './DojoSlashFx';
 
 type View = 'levels' | 'play' | 'adult';
@@ -153,13 +153,6 @@ function seamPxForTask(glyph: GlyphDef, slice: SlicedCharacterImages, taskIndex:
   const cuts = orderedCuts(slice);
   if (!cuts.length) return null;
   return cuts[Math.min(taskIndex, cuts.length - 1)] ?? null;
-}
-
-/** 包圍字：字庫內外框縫（香港筆畫自動計），提示線用。 */
-function enclosureEdgesForSlice(glyph: GlyphDef, slice: SlicedCharacterImages | null) {
-  if (glyph.structure !== 'SEMI' && glyph.structure !== 'ENCLOSED') return [];
-  const u = (px: number) => (px / SLICE_SIZE) * 1000;
-  return (slice?.gutterEdges ?? []).map((line) => line.map((p) => ({ x: u(p.x), y: u(p.y) })));
 }
 
 function seamStyle(cut: number, axis: 'vertical' | 'horizontal', box: GlyphBox): CSSProperties {
@@ -498,9 +491,12 @@ export function StructureDojo({
     trailRef.current = [];
     setTrail([]);
     const pts = focusStroke(pointsRef.current);
-    // 規格判定：感應帶 ×1.4（上限 0.15）、±30°、劃線中點、最近而未完成嘅縫優先
+    // 規格判定：感應帶 ×1.4（上限 0.15）、±30°；包圍結構要切齊所有內外框縫（可連筆或逐刀）
     const zones = (glyph.zones ?? []).map((z) => ({ ...z, tolerance: Math.max(z.tolerance, slashTolerance) }));
-    const result = judgeSlash(pts, zones, q.accepted);
+    const result =
+      glyph.structure === 'SEMI' || glyph.structure === 'ENCLOSED'
+        ? judgeEnclosure(pts, zones, q.accepted)
+        : judgeSlash(pts, zones, q.accepted);
     const applied = applyCutResult(run, glyph, result, requiredCuts(glyph.char));
 
     if (applied.feedback === 'miss') {
@@ -568,7 +564,12 @@ export function StructureDojo({
 
   const accepted = q?.accepted ?? [];
   const hintTasks = glyph && q?.hint ? glyph.tasks.filter((t) => !accepted.includes(t.id)) : [];
-  const enclosureHint = glyph && q?.hint ? enclosureEdgesForSlice(glyph, slicedImgs) : [];
+  const enclosureHint =
+    glyph && q?.hint && (glyph.structure === 'SEMI' || glyph.structure === 'ENCLOSED')
+      ? (glyph.zones ?? [])
+          .filter((z) => !z.disabled && !accepted.includes(z.id))
+          .map((z) => z.path.map(([x, y]) => ({ x: x * 1000, y: y * 1000 })))
+      : [];
   const levelId = levelMeta?.id ?? 1;
   const monsterSrc = monsterForLevel(levelId);
   const showSplit = testChar ? testPhase === 'split' : sliced;

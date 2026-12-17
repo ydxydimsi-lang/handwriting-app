@@ -51,7 +51,7 @@ export function liveZones(char: string): BankCutZone[] {
   return (bankCharacter(char)?.cutZones ?? []).filter((z) => !z.disabled);
 }
 
-/** 過關要切幾多刀：any-one = 1；all = 全部可用縫。 */
+/** 過關要切幾多刀：all = 全部可用縫（包圍字亦要切齊全部可用縫）。 */
 export function requiredCuts(char: string): number {
   const entry = bankCharacter(char);
   if (!entry) return 1;

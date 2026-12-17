@@ -120,8 +120,8 @@ const LEVEL_META: Record<number, { title: string; rule: string; structures: Stru
   4: { title: '第 4 關：認識左中右', rule: '左中右結構：垂直切兩刀！', structures: ['LMR'] },
   5: { title: '第 5 關：認識上中下', rule: '上中下結構：水平切兩刀！', structures: ['TMB'] },
   6: { title: '第 6 關：練習左中右同上中下', rule: '兩刀混合挑戰：垂直兩刀定水平兩刀？', structures: ['LMR', 'TMB'] },
-  7: { title: '第 7 關：認識半包圍', rule: '半包圍結構：沿外框同入面之間任何一條白縫切開！', structures: ['SEMI'] },
-  8: { title: '第 8 關：認識全包圍', rule: '全包圍結構：切開外框同入面任何一邊！', structures: ['ENCLOSED'] },
+  7: { title: '第 7 關：認識半包圍', rule: '半包圍結構：沿外框同入面之間嘅白縫全部切開！可以一筆連住切，或者一刀一刀切。', structures: ['SEMI'] },
+  8: { title: '第 8 關：認識全包圍', rule: '全包圍結構：上、下、左、右嘅白縫都要切開！可以一筆連住切，或者一刀一刀切。', structures: ['ENCLOSED'] },
   9: { title: '第 9 關：認識品字', rule: '品字結構：兩刀切開三個好朋友！', structures: ['PIN'] },
   10: { title: '第 10 關：練習包圍同品字', rule: '終極道場挑戰：混合半包圍、全包圍與品字！', structures: ['SEMI', 'ENCLOSED', 'PIN'] },
 };

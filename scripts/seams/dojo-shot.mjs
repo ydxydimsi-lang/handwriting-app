@@ -149,9 +149,85 @@ try {
   await pickTest('班', '第一刀', 'dojo-partial-ban.png');
   await pickTest('同', '切開', 'dojo-split-tong.png');
   await pickTest('品', '切開', 'dojo-split-pin.png');
+  await page.locator('.structure-dojo-slice-test-toggle').click();
+  await page.waitForTimeout(150);
+
+  // 第 8 關（全包圍）：一筆連住切全部分割位
+  const bestTour = (zones) => {
+    const paths = zones.map((z) => z.path.map(([x, y]) => ({ x, y })));
+    let bo = [];
+    let bj = Infinity;
+    for (let s = 0; s < paths.length; s++) {
+      for (const r of [false, true]) {
+        const rem = paths.map((p) => p.map((q) => ({ ...q })));
+        const first = rem.splice(s, 1)[0];
+        if (r) first.reverse();
+        const ord = [...first];
+        let jump = 0;
+        while (rem.length) {
+          const cur = ord[ord.length - 1];
+          let bi = 0;
+          let br = false;
+          let bd = Infinity;
+          rem.forEach((p, i) => {
+            const d0 = Math.hypot(p[0].x - cur.x, p[0].y - cur.y);
+            const d1 = Math.hypot(p[p.length - 1].x - cur.x, p[p.length - 1].y - cur.y);
+            if (d0 < bd) { bd = d0; bi = i; br = false; }
+            if (d1 < bd) { bd = d1; bi = i; br = true; }
+          });
+          jump += bd;
+          const next = rem.splice(bi, 1)[0];
+          if (br) next.reverse();
+          ord.push(...next);
+        }
+        if (jump < bj) { bj = jump; bo = ord; }
+      }
+    }
+    return bo;
+  };
+
+  await page.locator('.structure-dojo-pause-btn').click();
+  await page.waitForTimeout(300);
+  await page.locator('.structure-dojo-map-sign').nth(7).click();
+  await page.waitForTimeout(500);
+  const enclChar = (await page.locator('.structure-dojo-ui-progress-char').textContent())?.trim() ?? '';
+  const enclEntry = bank.characters.find((c) => c.char === enclChar);
+  const gb8 = await page.locator('.structure-dojo-glyph-img').first().boundingBox();
+  if (enclEntry && gb8) {
+    const tour = bestTour(enclEntry.cutZones.filter((z) => !z.disabled));
+    await page.mouse.move(gb8.x + tour[0].x * gb8.width, gb8.y + tour[0].y * gb8.height);
+    await page.mouse.down();
+    for (const pt of tour.slice(1)) {
+      await page.mouse.move(gb8.x + pt.x * gb8.width, gb8.y + pt.y * gb8.height, { steps: 6 });
+    }
+    await page.mouse.up();
+    await page.waitForTimeout(420);
+    await page.screenshot({ path: `${OUT}/dojo-encl-chain.png`, fullPage: false });
+    await page.waitForTimeout(500);
+  }
+
+  // 第 8 關（全包圍）：只切一邊 → 顯示還差幾刀
+  await page.locator('.structure-dojo-pause-btn').click();
+  await page.waitForTimeout(300);
+  await page.locator('.structure-dojo-map-sign').nth(7).click();
+  await page.waitForTimeout(500);
+  const enclPartialChar = (await page.locator('.structure-dojo-ui-progress-char').textContent())?.trim() ?? '';
+  const partialEntry = bank.characters.find((c) => c.char === enclPartialChar);
+  const gb8p = await page.locator('.structure-dojo-glyph-img').first().boundingBox();
+  if (partialEntry && gb8p) {
+    const z0 = partialEntry.cutZones.find((z) => !z.disabled);
+    const p0 = z0.path[0];
+    const p1 = z0.path[z0.path.length - 1];
+    await page.mouse.move(gb8p.x + p0[0] * gb8p.width, gb8p.y + p0[1] * gb8p.height);
+    await page.mouse.down();
+    await page.mouse.move(gb8p.x + p1[0] * gb8p.width, gb8p.y + p1[1] * gb8p.height, { steps: 15 });
+    await page.mouse.up();
+    await page.waitForTimeout(420);
+    await page.screenshot({ path: `${OUT}/dojo-encl-partial.png`, fullPage: false });
+  }
 
   await ctx.close();
-  console.log(JSON.stringify({ currentChar, errors, out: OUT }, null, 2));
+  console.log(JSON.stringify({ currentChar, enclChar, enclPartialChar, errors, out: OUT }, null, 2));
 } finally {
   await browser.close();
   await server.close();

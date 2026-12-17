@@ -3074,7 +3074,7 @@
   {
    "char": "包",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
+   "matchMode": "all",
    "cutCount": 1,
    "strokeCount": 5,
    "parts": [
@@ -3099,7 +3099,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3165,8 +3165,8 @@
   {
    "char": "句",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 5,
    "parts": [
     {
@@ -3190,7 +3190,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3271,8 +3271,8 @@
   {
    "char": "司",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 5,
    "parts": [
     {
@@ -3296,7 +3296,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3377,8 +3377,8 @@
   {
    "char": "同",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 3,
    "strokeCount": 6,
    "parts": [
     {
@@ -3403,7 +3403,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3499,8 +3499,8 @@
   {
    "char": "向",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 3,
    "strokeCount": 6,
    "parts": [
     {
@@ -3525,7 +3525,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3617,8 +3617,8 @@
   {
    "char": "床",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 7,
    "parts": [
     {
@@ -3644,7 +3644,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3769,8 +3769,8 @@
   {
    "char": "尾",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 7,
    "parts": [
     {
@@ -3796,7 +3796,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -3917,8 +3917,8 @@
   {
    "char": "近",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 8,
    "parts": [
     {
@@ -3945,7 +3945,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-bottom",
@@ -4054,8 +4054,8 @@
   {
    "char": "房",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 8,
    "parts": [
     {
@@ -4082,7 +4082,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -4207,8 +4207,8 @@
   {
    "char": "店",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 8,
    "parts": [
     {
@@ -4235,7 +4235,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -4336,8 +4336,8 @@
   {
    "char": "送",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 10,
    "parts": [
     {
@@ -4366,7 +4366,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-bottom",
@@ -4479,8 +4479,8 @@
   {
    "char": "問",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 3,
    "strokeCount": 11,
    "parts": [
     {
@@ -4510,7 +4510,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -4610,8 +4610,8 @@
   {
    "char": "屋",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 9,
    "parts": [
     {
@@ -4639,7 +4639,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -4772,8 +4772,8 @@
   {
    "char": "這",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 2,
    "strokeCount": 11,
    "parts": [
     {
@@ -4803,7 +4803,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-bottom",
@@ -4908,8 +4908,8 @@
   {
    "char": "間",
    "structureType": "semi-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 3,
    "strokeCount": 12,
    "parts": [
     {
@@ -4940,7 +4940,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -5060,8 +5060,8 @@
   {
    "char": "圓",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 13,
    "parts": [
     {
@@ -5093,7 +5093,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -5300,8 +5300,8 @@
   {
    "char": "回",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 6,
    "parts": [
     {
@@ -5326,7 +5326,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -5449,8 +5449,8 @@
   {
    "char": "因",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 6,
    "parts": [
     {
@@ -5475,7 +5475,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -5698,8 +5698,8 @@
   {
    "char": "困",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 7,
    "parts": [
     {
@@ -5725,7 +5725,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -5980,8 +5980,8 @@
   {
    "char": "固",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 8,
    "parts": [
     {
@@ -6008,7 +6008,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -6231,8 +6231,8 @@
   {
    "char": "國",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 11,
    "parts": [
     {
@@ -6262,7 +6262,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -6521,8 +6521,8 @@
   {
    "char": "圍",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 12,
    "parts": [
     {
@@ -6553,7 +6553,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",
@@ -6856,8 +6856,8 @@
   {
    "char": "園",
    "structureType": "full-enclosing",
-   "matchMode": "any-one",
-   "cutCount": 1,
+   "matchMode": "all",
+   "cutCount": 4,
    "strokeCount": 13,
    "parts": [
     {
@@ -6889,7 +6889,7 @@
     10
    ],
    "seamSource": "auto-stroke",
-   "requiresAllZones": false,
+   "requiresAllZones": true,
    "cutZones": [
     {
      "id": "encl-top",

@@ -99,19 +99,18 @@ if (process.argv.includes('--write')) {
       SEMI: 'semi-enclosing', FULL: 'full-enclosing', PIN: 'pinzi',
     };
     const LEVELS: Record<Structure, number[]> = { LR: [1, 3], TB: [2, 3], LMR: [4, 6], TMB: [5, 6], SEMI: [7, 10], FULL: [8, 10], PIN: [9, 10] };
-    const enclosure = (s: Structure) => s === 'SEMI' || s === 'FULL';
     const characters = results.map((r) => {
       const live = r.seams.filter((s) => !s.disabled);
       return {
         char: r.char,
         structureType: TYPE[r.structure],
-        matchMode: enclosure(r.structure) ? 'any-one' : 'all',
-        cutCount: enclosure(r.structure) ? 1 : live.length,
+        matchMode: 'all',
+        cutCount: live.length,
         strokeCount: r.strokeCount,
         parts: r.parts,
         levelIds: LEVELS[r.structure],
         seamSource: 'auto-stroke',
-        requiresAllZones: !enclosure(r.structure),
+        requiresAllZones: true,
         cutZones: r.seams.map((s) => ({
           id: s.id,
           axis: s.orient === 'h' ? 'horizontal' : 'vertical',
