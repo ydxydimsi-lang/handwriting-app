@@ -6547,6 +6547,11 @@ body:has(.structure-dojo) .shell-chrome-tr {
 }
 @media (orientation: landscape) and (min-width: 900px) {
   .structure-dojo-scroll-stage {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
     width: min(36vw, 58vh) !important;
     height: min(36vw, 58vh) !important;
     max-width: none !important;
