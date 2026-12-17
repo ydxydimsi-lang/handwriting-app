@@ -8,28 +8,34 @@
   },
   "chars": {
     "一": {
-      "auto": "edb-same",
-      "status": "pending-ot"
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "丨": {
-      "auto": "no-edb",
-      "note": "EDB 字詞表冇呢個獨立筆畫，請 OT 人手核對。",
-      "status": "pending-ot"
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "丿": {
-      "auto": "no-edb",
-      "note": "EDB 字詞表冇呢個獨立筆畫，請 OT 人手核對。",
-      "status": "pending-ot"
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "丶": {
-      "auto": "no-edb",
-      "note": "EDB 字詞表冇呢個獨立筆畫，請 OT 人手核對。",
-      "status": "pending-ot"
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "乚": {
-      "auto": "no-edb",
-      "note": "EDB 字詞表冇呢個獨立筆畫，請 OT 人手核對。",
-      "status": "pending-ot"
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "二": {
       "auto": "edb-same",
@@ -521,30 +527,9 @@
     },
     "龜": {
       "auto": "edb-diff",
-      "order": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        8,
-        7,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "note": "第 7、8 筆次序對調 (EDB)。",
-      "status": "verified",
-      "verifiedBy": "OT-BOT",
-      "date": "2026-10-20"
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "香港／台灣標準為 16 畫（MMAH 為 18 畫），改用 AnimCJK 繁體字形，待 OT 核實筆順。"
     },
     "橋": {
       "auto": "edb-same",
@@ -726,9 +711,10 @@
       "date": "2026-10-21"
     },
     "亅": {
-      "auto": "no-edb",
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
       "status": "pending-ot",
-      "note": "curriculum 2026-10-12 新增字／筆畫；未做 EDB 自動比對。"
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
     },
     "刀": {
       "auto": "no-edb",
@@ -1215,6 +1201,138 @@
       "glyph": "animcjk-zhHant",
       "status": "pending-ot",
       "note": "香港《常用字字形表》標準字形「説」（右上丷），共 14 筆；字形取自 AnimCJK graphicsZhHant，待 OT 核實筆順。"
+    },
+    "㇀": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇗": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇖": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇇": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇙": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇄": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇛": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇜": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇓": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇁": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇂": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇃": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇆": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇍": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇉": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇈": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇌": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "㇡": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（港式），待 OT 核實。"
+    },
+    "乀": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（對應「㇏」），待 OT 核實。"
+    },
+    "ㄱ": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：改用 AnimCJK 繁體楷書筆畫（對應「㇕」），待 OT 核實。"
+    },
+    "stroke:pingpie": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：平撇取自 AnimCJK 繁體「禾」第 1 筆並置中，待 OT 核實。"
+    },
+    "stroke:pingna": {
+      "auto": "edb-diff",
+      "glyph": "animcjk-zhHant",
+      "status": "pending-ot",
+      "note": "筆畫關：平捺取自 AnimCJK 繁體「之」末筆並置中，待 OT 核實。"
     }
   }
 }

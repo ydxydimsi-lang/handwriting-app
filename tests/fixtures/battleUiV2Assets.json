@@ -126,7 +126,7 @@
     ]
   },
   "_guards": {
-    "attack_sha256": "687a1494ab5589fea99f25456768865c65d1d624c964f7cb3d97bc85709e31bb",
+    "attack_sha256": "d7cf9b358b1adce625eabe85b896ac50f95f6f95f2653069071139f0bc6bb0e1",
     "victory_sha256": "e49cdb9cdccbee8b853eb4854acdf5302505564c2f823dd3bc8335f2dcee1b81"
   }
 }

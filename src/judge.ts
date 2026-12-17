@@ -3,6 +3,7 @@
 // 練習：OT / 難度唔改 tier。戰鬥：普通漏／多／太遠最多一般；困難可以去到差。
 // 純函數。
 // ==========================================
+import { battleVerdict, type BattleVerdict } from './battleStrict';
 import { diagnoseFromAnalysis, type StrokeDiagnostics } from './diagnostics';
 import {
   applyAdvisory,
@@ -44,14 +45,20 @@ export interface Judgement {
   advisory: OtCheckId[];
   /** 小朋友睇嘅提示 (最多一句) */
   hintText: string | null;
+  /** 戰鬥嚴格判定（只有 mode === 'battle' 先計算） */
+  battle: BattleVerdict | null;
 }
 
 export function judgeHandwriting(userRaw: StrokePoints[], refRaw: StrokePoints[], opts: JudgeOptions): Judgement {
-  const analysis = analyzeHandwriting(userRaw, refRaw, { orderFree: opts.orderFree, leniency: opts.leniency });
+  const mode = opts.mode ?? 'practice';
+  const analysis = analyzeHandwriting(userRaw, refRaw, {
+    orderFree: opts.orderFree,
+    leniency: opts.leniency,
+    strict: mode === 'battle',
+  });
   const userStrokeCount = userRaw.filter((s) => s.length > 0).length;
   const diagnostics = diagnoseFromAnalysis(analysis, userStrokeCount, refRaw.length);
   const checks = runOtChecks({ analysis, diagnostics, userRaw, boardSize: opts.boardSize });
-  const mode = opts.mode ?? 'practice';
   const base = applyDifficulty(analysis.tier, checks, opts.enabled, opts.difficulty, {
     mode,
     missingCoverageForced: analysis.missingCoverageForced,
@@ -72,5 +79,6 @@ export function judgeHandwriting(userRaw: StrokePoints[], refRaw: StrokePoints[]
     hint: out.hint,
     advisory: out.advisory,
     hintText: out.hint ? hintText(out.hint, analysis, diagnostics) : null,
+    battle: mode === 'battle' ? battleVerdict(analysis, diagnostics, checks) : null,
   };
 }

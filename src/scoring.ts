@@ -55,6 +55,8 @@ export interface ScoreOptions {
   orderFree?: boolean;
   /** 寬鬆度倍率：1 = 標準，>1 更寬鬆 */
   leniency?: number;
+  /** 戰鬥模式嚴格形態檢查（放寬筆數上限至 6 / 8 / 8） */
+  strict?: boolean;
 }
 
 export interface ScoreResult {
@@ -170,6 +172,12 @@ export const STRUCTURE = {
   tremorArcChord: 1.18,
   /** detremor 移動平均半徑（點數）；端點保持原位 */
   detremorRadius: 2,
+} as const;
+
+export const STRICT_STRUCTURE = {
+  protrusionMaxStrokes: 6,
+  lengthFlipMaxStrokes: 8,
+  orientMaxStrokes: 8,
 } as const;
 
 // ---------- 基本幾何 ----------
@@ -969,6 +977,7 @@ export function checkStructure(
   ref: StrokePoints[],
   match: MatchResult,
   leniency = 1,
+  strict = false,
 ): StructureCheck {
   const gu = [...match.matches.map((m) => m.user), ...match.unmatchedUser];
   const gr = [...match.matches.map((m) => m.ref), ...match.unmatchedRef];
@@ -1018,9 +1027,10 @@ export function checkStructure(
   const residual = res.plain > limit && spacingOnly ? res.band : res.plain;
   // 出頭 / 長短：只喺筆數對得上時做 (多 / 少筆唔會令檢查更嚴)
   const countsMatch = gu.length === gr.length;
-  const protrusion = countsMatch && nr0 <= STRUCTURE.protrusionMaxStrokes ? protrusionConflicts(pairs) : [];
-  const lengthFlip = countsMatch && nr0 <= STRUCTURE.lengthFlipMaxStrokes ? lengthFlips(pairs) : [];
-  const orientation = countsMatch && nr0 <= STRUCTURE.orientMaxStrokes ? orientationConflicts(pairs) : [];
+  const lim = strict ? STRICT_STRUCTURE : STRUCTURE;
+  const protrusion = countsMatch && nr0 <= lim.protrusionMaxStrokes ? protrusionConflicts(pairs) : [];
+  const lengthFlip = countsMatch && nr0 <= lim.lengthFlipMaxStrokes ? lengthFlips(pairs) : [];
+  const orientation = countsMatch && nr0 <= lim.orientMaxStrokes ? orientationConflicts(pairs) : [];
   const mismatch = residual > limit || protrusion.length > 0 || lengthFlip.length > 0 || orientation.length > 0;
   return { residual, limit, protrusion, lengthFlip, orientation, mismatch, plainResidual: res.plain, bandResidual: res.band };
 }
@@ -1102,7 +1112,7 @@ export function analyzeHandwriting(
   const okay = THRESHOLDS.okay * leniency * shapeFactor;
   let tier: Tier = distance <= good ? 'good' : distance <= okay ? 'okay' : 'poor';
   // 結構檢查：距離過關但結構明顯係另一個字 → poor (distance 數值不變)
-  const structure = !orderFree && match && tier !== 'poor' ? checkStructure(user, ref, match, leniency) : null;
+  const structure = !orderFree && match && tier !== 'poor' ? checkStructure(user, ref, match, leniency, !!opts.strict) : null;
   if (structure?.mismatch) tier = 'poor';
   // 漏寫覆蓋：距離 / 結構過關但少咗明顯比例嘅標準筆 → poor（唔改 distance）
   let missingCoverageForced = false;

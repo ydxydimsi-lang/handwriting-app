@@ -16,6 +16,7 @@ import { createPortal } from 'react-dom';
 import { HandwritingBoard } from './HandwritingBoard';
 import type { BoardHandle, OTConfig } from './HandwritingBoard';
 import { PLAYER_HEARTS_DEFAULT, type PlayerHeartsMax } from './levels';
+import { AUTO_CLEAR_DELAY_MS } from './battleRules';
 import { currentBattleTarget } from './battleDeck';
 import { getReference } from './strokeData';
 import type { Tier } from './scoring';
@@ -326,10 +327,24 @@ export function BattleScreen({ otConfig, boardSize, save, onSaveChange, hideLeve
       );
     }
     const sentence = feedbackSentence('battle', tier, hint);
+    const battleGate = judged.battle;
     if (tier === 'poor') {
-      setFeedback({ kind: 'poor', text: '' });
-      setWriteToastText(BATTLE_FEEDBACK.poor);
+      const poorHint = battleGate?.hint;
+      setFeedback({ kind: 'poor', text: poorHint ? feedbackSentence('battle', 'poor', poorHint) : '' });
+      setWriteToastText(poorHint ? feedbackSentence('battle', 'poor', poorHint) : BATTLE_FEEDBACK.poor);
       setWriteToastKey((k) => k + 1);
+    } else if (battleGate && !battleGate.pass) {
+      const retryText = feedbackSentence('battle', 'poor', battleGate.hint ?? hint);
+      setFeedback({ kind: 'poor', text: retryText });
+      setWriteToastText(retryText);
+      setWriteToastKey((k) => k + 1);
+      window.setTimeout(() => {
+        if (!gateRef.current.isCurrent(token)) return;
+        clearBoard();
+        gateRef.current.end(token);
+        setBusy(false);
+      }, AUTO_CLEAR_DELAY_MS);
+      return;
     } else {
       setFeedback({ kind: tier, text: sentence });
     }

@@ -187,11 +187,10 @@ test('童：底部「土」形 第 10–12 筆 = 橫、豎、橫', () => {
   const s = canvasStrokes(hk('童'));
   assert.ok(isHorizontal(s[9]) && isVertical(s[10]) && isHorizontal(s[11]));
 });
-test('龜：第 7、8 筆對調', () => {
-  const base = mmah('龜').medians;
-  const o = hk('龜').medians;
-  assert.deepEqual(o[6], base[7]);
-  assert.deepEqual(o[7], base[6]);
+test('龜：用內置 AnimCJK 港式字形 (16 筆)', () => {
+  const o = hk('龜');
+  assert.equal(o.strokes.length, 16);
+  assert.equal(o.medians.length, 16);
 });
 test('體：「骨」內部 第 3 筆短橫 (左至右)、第 4 筆豎', () => {
   const s = canvasStrokes(hk('體'));
@@ -218,7 +217,7 @@ test('全部覆蓋字：照香港標準抄 → good', () => {
   }
 });
 test('照香港次序寫 → 筆順正確；照 MMAH (內地) 次序寫 → 標記筆順錯 (tier 不變)', () => {
-  for (const c of ['學', '葉', '快', '動', '童', '龜', '贏']) {
+  for (const c of ['學', '葉', '快', '動', '童', '贏']) {
     const ref = canvasStrokes(hk(c));
     const hkUser = ref.map((s) => s.map((p) => ({ x: p.x * 0.3 + 10, y: p.y * 0.3 + 10 })));
     const mmahUser = canvasStrokes(mmah(c)).map((s) => s.map((p) => ({ x: p.x * 0.3 + 10, y: p.y * 0.3 + 10 })));

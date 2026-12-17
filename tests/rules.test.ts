@@ -120,7 +120,7 @@ test('BattleMode：poor 用 write-center SoftToast「再試一次」，唔靠底
   const src = readFileSync(join(srcDir, 'BattleScreen.tsx'), 'utf8');
   const hook = readFileSync(join(srcDir, 'useBattleState.ts'), 'utf8');
   assert.match(src, /placement="write-center"/);
-  assert.match(src, /setWriteToastText\(BATTLE_FEEDBACK\.poor\)/);
+  assert.match(src, /setWriteToastText\([^\n]*BATTLE_FEEDBACK\.poor/);
   assert.match(src, /BATTLE_FEEDBACK/);
   assert.match(src, /recordSubmission\(/);
   assert.match(hook, /clearPlan\(tier\)/);

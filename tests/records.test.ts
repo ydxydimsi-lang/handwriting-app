@@ -54,6 +54,7 @@ const judged = (tier: 'good' | 'okay' | 'poor' = 'good'): JudgeOut => ({
   hint: null,
   advisory: [],
   hintText: null,
+  battle: null,
 });
 
 const rawLine = (): RawStroke[] => [

@@ -240,11 +240,12 @@ test('sanitize 接受 admin', () => {
 
 section('形狀／筆畫顯示平滑');
 test('稀疏彎筆 densify 後點數增加；評分資料不變', () => {
-  const na = CUSTOM_GUIDES['㇂']!.strokes[0]!;
+  const na = [{ x: 0.3, y: 0.15 }, { x: 0.55, y: 0.5 }, { x: 0.8, y: 0.85 }, { x: 0.82, y: 0.7 }];
+  const snapshot = JSON.stringify(na);
   assert.ok(na.length <= 6);
   const dense = densifyForRender(na);
   assert.ok(dense.length > na.length * 3);
-  assert.equal(CUSTOM_GUIDES['㇂']!.strokes[0]!.length, na.length);
+  assert.equal(JSON.stringify(na), snapshot);
   const path = strokeToSvgPath(na);
   assert.match(path, /^M/);
   assert.ok(path.split('L').length > 5);
