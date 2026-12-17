@@ -251,10 +251,29 @@ test('字庫 = T1a/b/c + 認識筆劃 + T2–T6（項數鎖）', () => {
   assert.deepEqual(LEVELS.map((l) => l.items), [T1A_SHAPES, T1B_SHAPES, T1C_SHAPES, STROKE_INTRO_ITEMS, LEVEL2_STROKES, LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS]);
   assert.deepEqual(
     [T1A_SHAPES.length, T1B_SHAPES.length, T1C_SHAPES.length, STROKE_INTRO_ITEMS.length, LEVEL2_STROKES.length, LEVEL3_CHARS.length, LEVEL4_CHARS.length, LEVEL5_CHARS.length, LEVEL6_CHARS.length],
-    [9, 9, 10, 28, 28, 61, 41, 36, 45],
+    [8, 9, 6, 28, 28, 61, 41, 36, 45],
   );
-  assert.equal(LEVEL1_SHAPES.length, 28);
+  assert.equal(LEVEL1_SHAPES.length, 23);
   assert.deepEqual(LEVEL1_SHAPES, [...T1A_SHAPES, ...T1B_SHAPES, ...T1C_SHAPES]);
+});
+test('T1 形狀按幼兒發展次序：K1 無斜線／方形，已移除波浪線等', () => {
+  for (const forbiddenK1 of ['shape:backslash', 'shape:slash', 'shape:square', 'shape:x', 'shape:triangle', 'shape:diamond']) {
+    assert.ok(!T1A_SHAPES.includes(forbiddenK1), `K1 不應含 ${forbiddenK1}`);
+  }
+  for (const forbiddenK2 of ['shape:triangle', 'shape:diamond']) {
+    assert.ok(!T1B_SHAPES.includes(forbiddenK2), `K2 不應含 ${forbiddenK2}`);
+  }
+  for (const removed of ['shape:wave', 'shape:zigzag', 'shape:house', 'shape:diamond', 'shape:hook']) {
+    assert.ok(!LEVEL1_SHAPES.includes(removed), `LEVEL1 不應含已移除項目 ${removed}`);
+    for (let i = 0; i < 3; i++) {
+      assert.ok(!TIER_BOSS_POOLS[i]!.includes(removed), `boss[${i}] 不應含 ${removed}`);
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    for (const item of TIER_BOSS_POOLS[i]!) {
+      assert.ok(LEVELS[i]!.items.includes(item), `boss[${i}] 項目 ${item} 必須屬於 LEVELS[${i}]`);
+    }
+  }
 });
 test('魚 T5；飛／鳥／龜 T6；四字唔喺 T3', () => {
   assert.ok(LEVEL5_CHARS.includes('魚'));
@@ -266,7 +285,7 @@ test('Beery：T1 右斜線 backslash 喺 square 前、左斜線 slash 喺後', (
   assert.ok(i('shape:backslash') < i('shape:square') && i('shape:square') < i('shape:slash'));
 });
 test('boss 題庫 = TIER_BOSS_POOLS；每場戰鬥洗牌', () => {
-  assert.deepEqual(TIER_BOSS_POOLS.map((p) => p.length), [5, 5, 7, 14, 14, 32, 21, 18, 23]);
+  assert.deepEqual(TIER_BOSS_POOLS.map((p) => p.length), [5, 5, 4, 14, 14, 32, 21, 18, 23]);
   for (let i = 0; i < LEVELS.length; i++) {
     assert.equal(deckKindForFloor(BOSS_FLOOR), 'boss');
     assert.equal(deckKindForFloor(0), 'tier');

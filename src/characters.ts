@@ -1,47 +1,42 @@
 // Level / Tier 字庫 — OT 定稿 2026-10-12 + T1 分階／認識筆劃（2026-10-21）
 // 來源：game-design/character-curriculum.*、t1-subtiers-and-stroke-level-spec.md
 
-/** T1a 形狀基礎（9） */
+/** T1a 形狀基礎（K1 約三至四歲，8 項；Beery VMI：直線 2:10、橫線／圓形 3:0、十字 4:1） */
 export const T1A_SHAPES: string[] = [
   "shape:vertical",
   "shape:horizontal",
   "shape:circle",
   "shape:double-vertical",
   "shape:double-horizontal",
-  "shape:cross",
-  "shape:t-shape",
-  "shape:corner-down",
-  "shape:corner-right",
-];
-
-/** T1b 形狀進階（9） */
-export const T1B_SHAPES: string[] = [
   "shape:arc-bowl",
   "shape:arc-bridge",
+  "shape:cross",
+];
+
+/** T1b 形狀進階（K2 約四至五歲，9 項；Beery VMI：右斜線 4:4 → 正方形 4:6 → 左斜線 4:7 → 斜交叉 X 4:11） */
+export const T1B_SHAPES: string[] = [
+  "shape:t-shape",
+  "shape:corner-right",
+  "shape:corner-down",
   "shape:backslash",
   "shape:square",
   "shape:rectangle",
   "shape:slash",
-  "shape:v",
   "shape:x",
-  "shape:h",
+  "shape:v",
 ];
 
-/** T1c 形狀組合（10） */
+/** T1c 形狀組合（K3 約五至六歲，6 項；Beery VMI：三角形 5:3 及多部件格子組合；已剔除波浪線、鋸齒線、小屋、菱形、鈎形） */
 export const T1C_SHAPES: string[] = [
-  "shape:square-cross",
-  "shape:ladder",
   "shape:triangle",
-  "shape:zigzag",
-  "shape:wave",
-  "shape:hook",
   "shape:check",
+  "shape:h",
+  "shape:ladder",
+  "shape:square-cross",
   "shape:circle-cross",
-  "shape:house",
-  "shape:diamond",
 ];
 
-/** 原 T1 全部 28 形狀（T1a+T1b+T1c；測試／Beery 次序用） */
+/** 原 T1 全部 23 形狀（T1a+T1b+T1c；按香港 OT 幼兒發展次序排列） */
 export const LEVEL1_SHAPES: string[] = [...T1A_SHAPES, ...T1B_SHAPES, ...T1C_SHAPES];
 
 /** T2 基本筆畫及複合筆畫（認識筆劃關共用同一池） */
@@ -315,11 +310,11 @@ const STROKE_BOSS_HALF: string[] = [
  */
 export const TIER_BOSS_POOLS: string[][] = [
   // T1a
-  ["shape:cross", "shape:t-shape", "shape:corner-down", "shape:corner-right", "shape:double-horizontal"],
+  ["shape:circle", "shape:cross", "shape:arc-bowl", "shape:arc-bridge", "shape:double-horizontal"],
   // T1b
-  ["shape:slash", "shape:v", "shape:x", "shape:h", "shape:rectangle"],
+  ["shape:square", "shape:rectangle", "shape:slash", "shape:x", "shape:v"],
   // T1c
-  ["shape:zigzag", "shape:wave", "shape:hook", "shape:check", "shape:circle-cross", "shape:house", "shape:diamond"],
+  ["shape:triangle", "shape:ladder", "shape:square-cross", "shape:circle-cross"],
   // 認識筆劃
   STROKE_BOSS_HALF,
   // T2 筆畫書寫

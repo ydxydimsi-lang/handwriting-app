@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { test, section, summary } from './harness.ts';
 import { NEAT_REWRITE_DISTANCE } from '../src/battleStrict.ts';
-import { LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS } from '../src/characters.ts';
+import { LEVEL1_SHAPES, LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS } from '../src/characters.ts';
+import { CUSTOM_GUIDES } from '../src/shapes.ts';
 import { applyHkOverride, bundledGlyph, type CharJson } from '../src/hkStrokeOrder.ts';
 import { judgeHandwriting } from '../src/judge.ts';
 import { resolveCheckConfig } from '../src/otChecks.ts';
@@ -228,6 +229,33 @@ test('「止」截圖重現樣本喺戰鬥評為 okay 且 battle.pass === true (
 section('(i) NEAT_REWRITE_DISTANCE 門檻');
 test('NEAT_REWRITE_DISTANCE === 0.11', () => {
   assert.equal(NEAT_REWRITE_DISTANCE, 0.11);
+});
+
+section('(j) T1a–T1c 幼兒發展形狀關（23 項）完全照抄戰鬥過關');
+test('LEVEL1_SHAPES 全數 23 項照抄 battle.pass === true', () => {
+  const failures: string[] = [];
+  for (const item of LEVEL1_SHAPES) {
+    const g = CUSTOM_GUIDES[item];
+    assert.ok(g, `缺少 CUSTOM_GUIDES[${item}]`);
+    const ref: StrokePoints[] = g.strokes.map((st) => st.map((p) => ({ x: p.x * 1024, y: p.y * 1024 })));
+    const user: StrokePoints[] = jitter(
+      g.strokes.map((st) => st.map((p) => ({ x: p.x * B, y: p.y * B }))),
+      0,
+      1,
+    );
+    const res = judgeHandwriting(user, ref, {
+      boardSize: B,
+      difficulty: 'normal',
+      enabled: DEF,
+      mode: 'battle',
+      orderFree: g.orderFree,
+      leniency: 1.15,
+    });
+    if (!res.battle?.pass) {
+      failures.push(`${item}: tier=${res.tier}, fault=${res.battle?.fault}, d=${res.distance.toFixed(3)}`);
+    }
+  }
+  assert.deepEqual(failures, [], `形狀照抄失敗:\n${failures.join('\n')}`);
 });
 
 summary();
