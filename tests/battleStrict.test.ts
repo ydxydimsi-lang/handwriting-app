@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { test, section, summary } from './harness.ts';
+import { NEAT_REWRITE_DISTANCE } from '../src/battleStrict.ts';
 import { LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS } from '../src/characters.ts';
 import { applyHkOverride, bundledGlyph, type CharJson } from '../src/hkStrokeOrder.ts';
 import { judgeHandwriting } from '../src/judge.ts';
@@ -141,14 +142,22 @@ test('「明」多寫一筆 → fault = extra 且不過關', () => {
 });
 
 section('(e) 部件散開 / 間距錯誤');
-test('「明」右邊「月」向右移 30% 畫布 → 不過關 (spacing / structural fault)', () => {
-  const ref = loadRef('明');
-  const shifted = toBoard(ref).map((s, i) =>
-    i >= 4 ? s.map((p) => ({ x: p.x + B * 0.3, y: p.y })) : s,
-  );
-  const res = judgeHandwriting(shifted, ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'battle' });
-  assert.equal(res.battle?.pass, false);
-  assert.ok(res.battle?.fault !== null && res.battle?.hint !== null);
+test('「明／村」左右部件對稱拉開 30% → fault = spacing', () => {
+  for (const ch of ['明', '村']) {
+    const ref = loadRef(ch);
+    const board = toBoard(ref);
+    const xs = board.flat().map((p) => p.x);
+    const w = Math.max(...xs) - Math.min(...xs);
+    const cx = (s: StrokePoints) => s.reduce((a, p) => a + p.x, 0) / s.length;
+    const shifted = board.map((s) => {
+      const off = ((cx(s) < B / 2 ? 0 : 1) - 0.5) * 0.3 * w;
+      return s.map((p) => ({ x: p.x + off, y: p.y }));
+    });
+    const res = judgeHandwriting(shifted, ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'battle' });
+    assert.equal(res.battle?.pass, false, `${ch} 應該不過關`);
+    assert.equal(res.battle?.fault, 'spacing', `${ch} fault=${res.battle?.fault}`);
+    assert.equal(res.battle?.hint, '各部分不要太開或太擠', `${ch} hint=${res.battle?.hint}`);
+  }
 });
 
 section('(f) 一般 (okay) 練習照過，戰鬥要重寫 (neat)');
@@ -156,8 +165,8 @@ test('練習 tier=okay + battle=null；同字喺戰鬥 fault=neat + pass=false',
   const ref = loadRef('王');
   const base = toBoard(ref);
   let sample: StrokePoints[] | null = null;
-  // 搵一個練習計分屬於 okay，同時未觸發漏多筆／形態嚴重錯誤嘅樣本
-  for (let amt = 10; amt <= 36; amt += 1) {
+  // 搵一個練習計分屬於 okay (distance > NEAT_REWRITE_DISTANCE)，同時未觸發漏多筆／形態嚴重錯誤嘅樣本
+  for (let amt = 10; amt <= 60; amt += 1) {
     for (let seed = 1; seed <= 40; seed++) {
       const candidate = jitter(base, amt, seed);
       const pr = judgeHandwriting(candidate, ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'practice' });
@@ -190,6 +199,35 @@ test('「ㄱ」(對應 ㇕) 同「stroke:pingpie」完全照抄過關', () => {
     const res = judgeHandwriting(toBoard(ref), ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'battle' });
     assert.equal(res.battle?.pass, true, `${item} 應該過關，實際=${JSON.stringify(res.battle)}`);
   }
+});
+
+section('(h) 截圖實例：「止」結構正確但比例／位置略偏 → 戰鬥過關（一般半傷）');
+test('「止」截圖重現樣本喺戰鬥評為 okay 且 battle.pass === true (fault=null)', () => {
+  const ref = loadRef('止');
+  const line = (x0: number, y0: number, x1: number, y1: number): StrokePoints =>
+    Array.from({ length: 12 }, (_, i) => ({
+      x: (x0 + ((x1 - x0) * i) / 11) * B,
+      y: (y0 + ((y1 - y0) * i) / 11) * B,
+    }));
+  const user = [
+    line(0.503, 0.246, 0.503, 0.721),
+    line(0.514, 0.458, 0.749, 0.453),
+    line(0.335, 0.425, 0.335, 0.721),
+    line(0.168, 0.737, 1.0, 0.754),
+  ];
+  const practiceRes = judgeHandwriting(user, ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'practice' });
+  assert.equal(practiceRes.tier, 'okay');
+  assert.equal(practiceRes.battle, null);
+
+  const battleRes = judgeHandwriting(user, ref, { boardSize: B, difficulty: 'normal', enabled: DEF, mode: 'battle' });
+  assert.equal(battleRes.tier, 'okay');
+  assert.equal(battleRes.battle?.pass, true);
+  assert.equal(battleRes.battle?.fault, null);
+});
+
+section('(i) NEAT_REWRITE_DISTANCE 門檻');
+test('NEAT_REWRITE_DISTANCE === 0.11', () => {
+  assert.equal(NEAT_REWRITE_DISTANCE, 0.11);
 });
 
 summary();

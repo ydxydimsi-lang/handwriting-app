@@ -7,6 +7,9 @@ import type { StrokeDiagnostics } from './diagnostics';
 import { spacingAdvisory, type OtCheckResults } from './otChecks';
 import type { HandwritingAnalysis } from './scoring';
 
+/** okay 在 0.065–0.11 且結構無錯 → 戰鬥當「一般」命中（半傷）；超過 0.11 先要求寫工整一點重寫 */
+export const NEAT_REWRITE_DISTANCE = 0.11;
+
 export type BattleFault =
   | 'missing'
   | 'extra'
@@ -57,7 +60,7 @@ export function battleVerdict(a: HandwritingAnalysis, d: StrokeDiagnostics, chec
   } else if (checks.spacing === 'fail' || spacingAdvisory(a.structure)) {
     fault = 'spacing';
     hint = '各部分不要太開或太擠';
-  } else if (a.tier === 'okay') {
+  } else if (a.tier === 'okay' && a.distance > NEAT_REWRITE_DISTANCE) {
     fault = 'neat';
     hint = '寫得不錯，請再寫工整一點';
   } else if (a.tier === 'poor') {
@@ -65,5 +68,5 @@ export function battleVerdict(a: HandwritingAnalysis, d: StrokeDiagnostics, chec
     hint = null;
   }
 
-  return { pass: a.tier === 'good' && fault === null, fault, hint };
+  return { pass: fault === null && (a.tier === 'good' || a.tier === 'okay'), fault, hint };
 }
