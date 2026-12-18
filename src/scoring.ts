@@ -96,8 +96,9 @@ export const MISSING_COVERAGE = { maxUnmatchedFrac: 0.12 } as const;
 /** 評分引擎修訂號：改任何會影響 tier 嘅嘢 (門檻 / 結構檢查 / 合併規則) 就 +1。
  *  寫入每條 WritingRecord，前後比較要同一版本先公平。
  *  v3 (2026-10-26)：手震／框類放寬——長短倒轉改用弦長（唔用弧長）；框字 fewStroke +0.01；
- *  可辨識手震至少 okay；上↔土 等形近仍 poor。detremor／arcChord 工具已 export 備用。 */
-export const SCORING_VERSION = 3;
+ *  可辨識手震至少 okay；上↔土 等形近仍 poor。detremor／arcChord 工具已 export 備用。
+ *  v4 (2026-12-18)：orderFree 幾何圖形加形狀閘（覆蓋 + 直／彎比例），圓形唔再當正方形。 */
+export const SCORING_VERSION = 4;
 
 /**
  * 結構檢查門檻 (乘 leniency)：結構殘差上限 = base + perStroke / √筆數。
@@ -313,6 +314,145 @@ export function cloudDistance(user: StrokePoints[], ref: StrokePoints[]): number
   const b = cloud(ref, CLOUD_SAMPLES);
   // 用較大嗰邊：漏寫 (ref 有 user 冇) 或者亂畫 (user 有 ref 冇) 都會被發現
   return Math.max(meanNearest(a, b), meanNearest(b, a)) * 0.6 + 0.4 * ((meanNearest(a, b) + meanNearest(b, a)) / 2);
+}
+
+// ---------- 幾何圖形形狀閘 (orderFree)：防止圓形當正方形、漏畫／多畫部分 ----------
+
+export const SHAPE_GATE = {
+  tau: 0.1,
+  maxMissFrac: 0.15,
+  maxExtraFrac: 0.15,
+  rotateMaxDeg: 10,
+  rotateStepDeg: 2.5,
+  minAxisScale: 0.8,
+  maxAxisScale: 1.25,
+  minAxisExtent: 0.15,
+  resampleStep: 0.01,
+  minStrokeLen: 0.08,
+  straightMinChord: 0.25,
+  straightMaxDevRel: 0.06,
+  splitMinLen: 0.3,
+  maxStraightFracDiff: 0.5,
+} as const;
+
+export interface ShapeCheck {
+  missFrac: number;
+  extraFrac: number;
+  refStraightFrac: number;
+  userStraightFrac: number;
+  mismatch: boolean;
+}
+
+function farFrac(a: XY[], b: XY[], tau: number): number {
+  if (a.length === 0) return 0;
+  let c = 0;
+  for (const p of a) {
+    let m = Infinity;
+    for (const q of b) {
+      const d = dist(p, q);
+      if (d < m) m = d;
+    }
+    if (m > tau) c++;
+  }
+  return c / a.length;
+}
+
+function bbox(pts: XY[]) {
+  let a = Infinity;
+  let b = Infinity;
+  let c = -Infinity;
+  let d = -Infinity;
+  for (const p of pts) {
+    a = Math.min(a, p.x);
+    b = Math.min(b, p.y);
+    c = Math.max(c, p.x);
+    d = Math.max(d, p.y);
+  }
+  return { cx: (a + c) / 2, cy: (b + d) / 2, w: c - a, h: d - b };
+}
+
+/** 細角度旋轉 + 每軸 bbox 對齊（限幅），揀最貼嗰個 */
+function alignCloud(user: XY[], ref: XY[]): XY[] {
+  const G = SHAPE_GATE;
+  const r = bbox(ref);
+  let best: XY[] = user;
+  let bestCost = Infinity;
+  for (let deg = -G.rotateMaxDeg; deg <= G.rotateMaxDeg + 1e-9; deg += G.rotateStepDeg) {
+    const t = (deg * Math.PI) / 180;
+    const cs = Math.cos(t);
+    const sn = Math.sin(t);
+    const rot = user.map((p) => ({ x: p.x * cs - p.y * sn, y: p.x * sn + p.y * cs }));
+    const u = bbox(rot);
+    const k = (rw: number, uw: number) =>
+      rw < G.minAxisExtent || uw < 1e-6 ? 1 : Math.min(G.maxAxisScale, Math.max(G.minAxisScale, rw / uw));
+    const kx = k(r.w, u.w);
+    const ky = k(r.h, u.h);
+    const fitted = rot.map((p) => ({ x: (p.x - u.cx) * kx + r.cx, y: (p.y - u.cy) * ky + r.cy }));
+    const cost = meanNearest(fitted, ref) + meanNearest(ref, fitted);
+    if (cost < bestCost) {
+      bestCost = cost;
+      best = fitted;
+    }
+  }
+  return best;
+}
+
+/** 直線墨水比例：遞歸喺最大偏離點切開；夠長又夠直 = 直段，其餘當彎 */
+export function straightInkFraction(strokes: StrokePoints[]): number {
+  const G = SHAPE_GATE;
+  let straight = 0;
+  let total = 0;
+  for (const s of strokes) {
+    const L = strokeLength(s);
+    if (L < G.minStrokeLen) continue;
+    const P = resample(s, Math.max(4, Math.round(L / G.resampleStep)));
+    const step = L / (P.length - 1);
+    const rec = (i: number, j: number) => {
+      const len = (j - i) * step;
+      const a = P[i];
+      const b = P[j];
+      const c = dist(a, b);
+      let dev = 0;
+      let k = i;
+      for (let t = i + 1; t < j; t++) {
+        const p = P[t];
+        const v = c < 1e-6 ? dist(p, a) : Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / c;
+        if (v > dev) {
+          dev = v;
+          k = t;
+        }
+      }
+      if (c >= G.straightMinChord && dev <= G.straightMaxDevRel * c) {
+        total += len;
+        straight += len;
+        return;
+      }
+      if (len < G.splitMinLen || j - i < 3) {
+        total += len;
+        return;
+      }
+      rec(i, k);
+      rec(k, j);
+    };
+    rec(0, P.length - 1);
+  }
+  return total > 0 ? straight / total : 0;
+}
+
+/** user / ref 都要係 normalizeStrokes 之後嘅座標 */
+export function checkShapeGate(user: StrokePoints[], ref: StrokePoints[]): ShapeCheck {
+  const G = SHAPE_GATE;
+  const R = cloud(ref, CLOUD_SAMPLES);
+  const U = alignCloud(cloud(user, CLOUD_SAMPLES), R);
+  const missFrac = farFrac(R, U, G.tau);
+  const extraFrac = farFrac(U, R, G.tau);
+  const refStraightFrac = straightInkFraction(ref);
+  const userStraightFrac = straightInkFraction(user);
+  const mismatch =
+    missFrac > G.maxMissFrac ||
+    extraFrac > G.maxExtraFrac ||
+    Math.abs(userStraightFrac - refStraightFrac) > G.maxStraightFracDiff;
+  return { missFrac, extraFrac, refStraightFrac, userStraightFrac, mismatch };
 }
 
 // ---------- 逐筆比對 ----------
@@ -1053,6 +1193,8 @@ export interface HandwritingAnalysis extends ScoreResult {
    * 畀戰鬥普通難度封頂用（amendment 2026-10-22）；練習唔用。
    */
   missingCoverageForced: boolean;
+  /** orderFree 幾何圖形形狀閘 (非 orderFree / 已 poor = null) */
+  shapeCheck?: ShapeCheck | null;
 }
 
 /** 評分 + 保留配對細節 (畀 diagnostics.ts 用)；tier 同 scoreHandwriting 完全一樣 */
@@ -1077,7 +1219,7 @@ export function analyzeHandwriting(
   const nonEmptyIdx = userRaw.map((s, i) => (s.length > 0 ? i : -1)).filter((i) => i >= 0);
   const userClean = nonEmptyIdx.map((i) => userRaw[i]);
   const totalLen = userClean.reduce((a, s) => a + strokeLength(s), 0);
-  const empty = { keptIdx: nonEmptyIdx, strayIdx: [], user: [], ref: [], match: null, structure: null, orderFree, missingCoverageForced: false };
+  const empty = { keptIdx: nonEmptyIdx, strayIdx: [], user: [], ref: [], match: null, structure: null, orderFree, missingCoverageForced: false, shapeCheck: null };
   if (userClean.length === 0 || totalLen < 1e-6) return { tier: 'poor', distance: Infinity, ...empty };
 
   const ref = normalizeStrokes(refRaw);
@@ -1111,6 +1253,9 @@ export function analyzeHandwriting(
   const good = THRESHOLDS.good * leniency * shapeFactor;
   const okay = THRESHOLDS.okay * leniency * shapeFactor;
   let tier: Tier = distance <= good ? 'good' : distance <= okay ? 'okay' : 'poor';
+  // 幾何圖形：點雲距離分唔到圓／方、漏畫／多畫 → 形狀閘唔過 = poor（distance 不變）
+  const shapeCheck = orderFree && tier !== 'poor' ? checkShapeGate(user, ref) : null;
+  if (shapeCheck?.mismatch) tier = 'poor';
   // 結構檢查：距離過關但結構明顯係另一個字 → poor (distance 數值不變)
   const structure = !orderFree && match && tier !== 'poor' ? checkStructure(user, ref, match, leniency, !!opts.strict) : null;
   if (structure?.mismatch) tier = 'poor';
@@ -1120,7 +1265,7 @@ export function analyzeHandwriting(
     tier = 'poor';
     missingCoverageForced = true;
   }
-  return { tier, distance, keptIdx, strayIdx, user, ref, match, structure, orderFree, missingCoverageForced };
+  return { tier, distance, keptIdx, strayIdx, user, ref, match, structure, orderFree, missingCoverageForced, shapeCheck };
 }
 
 export function scoreHandwriting(

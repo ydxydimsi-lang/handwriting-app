@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { isBoxGlyph, mmahToCanvas, normalizeStrokes, scoreHandwriting, type StrokePoints, type Tier } from '../src/scoring.ts';
 import { CUSTOM_GUIDES } from '../src/shapes.ts';
-import { LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS } from '../src/characters.ts';
+import { LEVEL1_SHAPES, LEVEL3_CHARS, LEVEL4_CHARS, LEVEL5_CHARS, LEVEL6_CHARS } from '../src/characters.ts';
 import { LEVELS } from '../src/levels.ts';
 import { applyHkOverride, bundledGlyph } from '../src/hkStrokeOrder.ts';
 
@@ -190,8 +190,56 @@ for (const k of Object.keys(CUSTOM_GUIDES)) {
 }
 expectTier('cross for x', scoreHandwriting(toCanvas(g('shape:cross'), 1, 0, 0), CUSTOM_GUIDES['shape:x'].strokes, { orderFree: true }), ['poor']);
 expectTier('vertical for horizontal', scoreHandwriting(toCanvas(g('shape:vertical'), 1, 0, 0), CUSTOM_GUIDES['shape:horizontal'].strokes, { orderFree: true }), ['poor']);
-expectTier('square for circle', scoreHandwriting(toCanvas(g('shape:square'), 1, 0, 0), CUSTOM_GUIDES['shape:circle'].strokes, { orderFree: true }), ['poor', 'okay']);
+expectTier('square for circle', scoreHandwriting(toCanvas(g('shape:square'), 1, 0, 0), CUSTOM_GUIDES['shape:circle'].strokes, { orderFree: true }), ['poor']);
 expectTier('scribble for circle', scoreHandwriting(scribble(77, 3), CUSTOM_GUIDES['shape:circle'].strokes, { orderFree: true }), ['poor']);
+for (const [drawn, target, label] of [
+  ['shape:circle', 'shape:square', 'circle for square'],
+  ['shape:circle', 'shape:rectangle', 'circle for rectangle'],
+  ['shape:square', 'shape:square-cross', 'square for square-cross'],
+  ['shape:square-cross', 'shape:square', 'square-cross for square'],
+  ['shape:vertical', 'shape:cross', 'vertical for cross'],
+  ['shape:cross', 'shape:vertical', 'cross for vertical'],
+  ['shape:circle', 'shape:circle-cross', 'circle for circle-cross'],
+  ['shape:circle-cross', 'shape:circle', 'circle-cross for circle'],
+  ['shape:rectangle', 'shape:triangle', 'rectangle for triangle'],
+  ['shape:triangle', 'shape:rectangle', 'triangle for rectangle'],
+] as const) {
+  expectTier(label, scoreHandwriting(toCanvas(g(drawn), 1, 0, 0), CUSTOM_GUIDES[target].strokes, { orderFree: true, leniency: 1.15 }), ['poor']);
+}
+{
+  const skipPairs = new Set([
+    'shape:double-vertical<=shape:rectangle',
+    'shape:double-vertical<=shape:ladder',
+    'shape:rectangle<=shape:double-vertical',
+  ]);
+  for (const target of LEVEL1_SHAPES) {
+    for (const drawn of LEVEL1_SHAPES) {
+      if (target === drawn || skipPairs.has(`${target}<=${drawn}`)) continue;
+      expectTier(`${drawn} for ${target}`, scoreHandwriting(toCanvas(g(drawn), 1, 0, 0), CUSTOM_GUIDES[target].strokes, { orderFree: true, leniency: 1.15 }), ['poor']);
+    }
+  }
+  const scale1024 = (strokes: StrokePoints[]) => strokes.map((s) => s.map((p) => ({ x: p.x * 1024, y: p.y * 1024 })));
+  const oneSquare: StrokePoints[] = [[{ x: 0.22, y: 0.22 }, { x: 0.78, y: 0.22 }, { x: 0.78, y: 0.78 }, { x: 0.22, y: 0.78 }, { x: 0.22, y: 0.22 }]];
+  const oneRect: StrokePoints[] = [[{ x: 0.3, y: 0.15 }, { x: 0.7, y: 0.15 }, { x: 0.7, y: 0.85 }, { x: 0.3, y: 0.85 }, { x: 0.3, y: 0.15 }]];
+  const oneTri: StrokePoints[] = [[{ x: 0.5, y: 0.22 }, { x: 0.22, y: 0.815 }, { x: 0.78, y: 0.815 }, { x: 0.5, y: 0.22 }]];
+  const rot6 = (strokes: StrokePoints[]) => {
+    const a = (6 * Math.PI) / 180;
+    const cs = Math.cos(a), sn = Math.sin(a);
+    return strokes.map((s) => s.map((p) => ({ x: 0.5 + (p.x - 0.5) * cs - (p.y - 0.5) * sn, y: 0.5 + (p.x - 0.5) * sn + (p.y - 0.5) * cs })));
+  };
+  const squashX = (strokes: StrokePoints[], kx: number) =>
+    strokes.map((s) => s.map((p) => ({ x: 0.5 + (p.x - 0.5) * kx, y: p.y })));
+
+  expectTier('one-stroke square', scoreHandwriting(toCanvas(scale1024(oneSquare), 0.7, 40, 40), CUSTOM_GUIDES['shape:square'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  expectTier('one-stroke rectangle', scoreHandwriting(toCanvas(scale1024(oneRect), 0.7, 40, 40), CUSTOM_GUIDES['shape:rectangle'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  expectTier('one-stroke triangle', scoreHandwriting(toCanvas(scale1024(oneTri), 0.7, 40, 40), CUSTOM_GUIDES['shape:triangle'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  expectTier('square rotated 6 deg', scoreHandwriting(toCanvas(scale1024(rot6(CUSTOM_GUIDES['shape:square'].strokes)), 0.7, 40, 40), CUSTOM_GUIDES['shape:square'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  expectTier('square squashed x=0.88', scoreHandwriting(toCanvas(scale1024(squashX(CUSTOM_GUIDES['shape:square'].strokes, 0.88)), 0.7, 40, 40), CUSTOM_GUIDES['shape:square'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  expectTier('circle squashed x=0.85', scoreHandwriting(toCanvas(scale1024(squashX(CUSTOM_GUIDES['shape:circle'].strokes, 0.85)), 0.7, 40, 40), CUSTOM_GUIDES['shape:circle'].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  for (const [idx, k] of (['shape:square', 'shape:rectangle', 'shape:square-cross', 'shape:circle-cross'] as const).entries()) {
+    expectTier(`jittered ${k}`, scoreHandwriting(jitter(toCanvas(g(k), 0.7, 40, 40), 6, 20 + idx), CUSTOM_GUIDES[k].strokes, { orderFree: true, leniency: 1.15 }), ['good', 'okay']);
+  }
+}
 
 console.log('--- 6b. 唔用筆畫數目評分：斷筆 / 漏一點 仍然算中 ---');
 {

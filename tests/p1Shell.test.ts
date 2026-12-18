@@ -287,7 +287,7 @@ test('getStrokes 形狀護欄：Board 仍只 map x,y；raw 另存', () => {
   assert.match(board, /getRawStrokes/);
   // scoring 路徑零改
   const scoring = readFileSync(join(root, 'src/scoring.ts'), 'utf8');
-  assert.match(scoring, /SCORING_VERSION = 3/);
+  assert.match(scoring, /SCORING_VERSION = 4/);
   assert.match(scoring, /THRESHOLDS = \{ good: 0\.065, okay: 0\.15 \}/);
 });
 test('fillFreehandStroke 可呼叫（無 canvas 時跳過實畫）', () => {
