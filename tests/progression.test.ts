@@ -28,12 +28,14 @@ import {
   equipEffect,
   evolutionStage,
   floorMonster,
+  moveTo,
   purchase,
   setActiveSpirit,
   spiritName,
   toggleDecoration,
   type SaveData,
 } from '../src/progression.ts';
+import { currentBattleTarget, deckKindForFloor, orderAvoiding, poolFor } from '../src/battleDeck.ts';
 import { ART_FILES, artSources, monsterArtKey, spiritArtKey } from '../src/gameAssets.ts';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -488,6 +490,68 @@ test('冇 placeholder 圖嘅項目 (裝飾/特效) 直接用 emoji', () => {
   assert.equal(ART_FILES['deco:hat-magic'].emoji, '🎩');
   assert.deepEqual(artSources('deco:scarf-red'), ['/game-art/placeholder/deco-scarf-red.png']); // 自繪頸巾
 
+});
+
+section('出題去重（同關換怪／換層唔重覆）');
+test('orderAvoiding 未出過排先、已出過按最舊先排後並保持排列一致', () => {
+  const res = orderAvoiding(['a', 'b', 'c'], ['c', 'a']);
+  assert.equal(res[0], 'b');
+  assert.deepEqual(res.slice(1), ['c', 'a']);
+  assert.equal([...res].sort().join('\0'), ['a', 'b', 'c'].sort().join('\0'));
+});
+
+test('applyDefeat 打贏 boss 清空 used；moveTo 第 0 層重開重設 used 為第一題', () => {
+  let s = moveTo(started(), 0, 0, 0);
+  const first0 = currentBattleTarget(s.dungeon.deck, s.dungeon.itemIdx, []);
+  assert.deepEqual(s.dungeon.used, [first0]);
+
+  s = applyDefeat(s, 0, 0, 0).save;
+  assert.equal(s.dungeon.floor, 1);
+  assert.equal(s.dungeon.used.length, 2);
+
+  const bossClear = applyDefeat(s, 0, 3, 0);
+  assert.equal(bossClear.levelCleared, true);
+  assert.deepEqual(bossClear.save.dungeon.used, []);
+
+  const restarted = moveTo(s, 0, 0, 0);
+  const restartFirst = currentBattleTarget(restarted.dungeon.deck, restarted.dungeon.itemIdx, []);
+  assert.deepEqual(restarted.dungeon.used, [restartFirst]);
+});
+
+test('模擬每關 300 次通關：題庫未抽完絕不重覆、唔會連出同一題、deck 永遠係 pool 排列', () => {
+  for (let levelIdx = 0; levelIdx < LEVELS.length; levelIdx++) {
+    for (let iter = 0; iter < 300; iter++) {
+      let s = moveTo(started(), levelIdx, 0, 0);
+      const shown: string[] = [];
+      for (let floor = 0; floor < 4; floor++) {
+        const pool = poolFor(levelIdx, deckKindForFloor(floor));
+        const poolKey = [...pool].sort().join('\0');
+        assert.equal([...s.dungeon.deck].sort().join('\0'), poolKey);
+        const q = 1 + Math.floor(Math.random() * 3);
+        for (let k = 0; k < q; k++) {
+          if (k > 0) {
+            s = moveTo(s, levelIdx, floor, s.dungeon.itemIdx + 1, { freshDeck: false });
+            assert.equal([...s.dungeon.deck].sort().join('\0'), poolKey);
+          }
+          const t = currentBattleTarget(s.dungeon.deck, s.dungeon.itemIdx, []);
+          if (shown.includes(t)) {
+            assert.ok(
+              pool.every((p) => shown.includes(p)),
+              `level ${levelIdx} floor ${floor} repeated ${t} before pool exhausted`,
+            );
+          }
+          if (pool.length > 1 && shown.length > 0) {
+            assert.notEqual(t, shown[shown.length - 1], `level ${levelIdx} floor ${floor} consecutive repeat ${t}`);
+          }
+          shown.push(t);
+        }
+        if (floor < 3) {
+          s = applyDefeat(s, levelIdx, floor, 0).save;
+          s = moveTo(s, levelIdx, floor + 1, 0, { freshDeck: false });
+        }
+      }
+    }
+  }
 });
 
 summary();

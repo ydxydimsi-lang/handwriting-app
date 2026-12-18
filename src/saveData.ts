@@ -113,13 +113,17 @@ export function sanitize(raw: unknown): SaveData {
   const itemIdx = nonNegInt(dg.itemIdx, 0);
   const rawDeck = Array.isArray(dg.deck) ? dg.deck.filter((x): x is string => typeof x === 'string') : undefined;
   const rawKind: DeckKind | undefined = dg.deckKind === 'boss' || dg.deckKind === 'tier' ? dg.deckKind : undefined;
-  const built = ensureDeck(levelIdx, floor, rawDeck, rawKind, itemIdx);
+  const used = Array.isArray(dg.used)
+    ? [...new Set(dg.used.filter((x): x is string => typeof x === 'string'))].slice(-200)
+    : [];
+  const built = ensureDeck(levelIdx, floor, rawDeck, rawKind, itemIdx, undefined, used);
   const dungeon = {
     levelIdx,
     floor,
     itemIdx: built.itemIdx,
     deck: built.deck,
     deckKind: built.deckKind,
+    used,
   };
 
   const validLevelIds = LEVELS.map((l) => l.id);

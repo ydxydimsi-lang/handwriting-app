@@ -150,9 +150,9 @@ export function useBattleState({
   );
 
   const goTo = useCallback(
-    (level: number, fl: number, item: number) => {
+    (level: number, fl: number, item: number, opts?: { freshDeck?: boolean }) => {
       cancelSequence();
-      const next = moveTo(saveRef.current, level, fl, item);
+      const next = moveTo(saveRef.current, level, fl, item, opts);
       setStageIdx(level);
       setFloor(fl);
       setQIdx(next.dungeon.itemIdx);
@@ -175,8 +175,8 @@ export function useBattleState({
 
   /** 「挑戰 Boss」／下一層：same dungeon path for every level — load foe on stage, not lobby. */
   const advanceFloor = useCallback(() => {
-    goTo(stageIdx, floor + 1, qIdx + 1);
-  }, [goTo, stageIdx, floor, qIdx]);
+    goTo(stageIdx, floor + 1, 0, { freshDeck: false });
+  }, [goTo, stageIdx, floor]);
 
   const challengeBoss = advanceFloor;
 

@@ -12,7 +12,7 @@
 //  - 商店：新精靈 100、裝飾 30、攻擊特效 50
 // ==========================================
 import { BOSS_FLOOR, FLOORS_PER_LEVEL, LEVELS, MINION_HP } from './levels';
-import { ensureDeck, newBattleDeck, type DeckKind } from './battleDeck';
+import { currentBattleTarget, ensureDeck, markSeen, newBattleDeck, type DeckKind } from './battleDeck';
 
 // ---------- 通關進度 / 進化 ----------
 /** 1 次通關 = 4 個四分一 */
@@ -174,8 +174,8 @@ export interface SaveData {
   ownedDecorations: string[];
   ownedEffects: string[];
   equipped: { head: string | null; neck: string | null; face: string | null; effect: string };
-  /** 打到邊：關卡 index / 層 (0–2 小怪, 3 boss) / 牌位置；deck = 洗牌題庫（boss 用較難半邊） */
-  dungeon: { levelIdx: number; floor: number; itemIdx: number; deck: string[]; deckKind: DeckKind };
+  /** 打到邊：關卡 index / 層 (0–2 小怪, 3 boss) / 牌位置；deck = 洗牌題庫（boss 用較難半邊）；used = 本關已出過嘅題 */
+  dungeon: { levelIdx: number; floor: number; itemIdx: number; deck: string[]; deckKind: DeckKind; used: string[] };
   /** 打低過 boss 嘅關卡 id */
   clearedLevels: number[];
   stats: { minionsDefeated: number; bossesDefeated: number; coinsEarned: number };
@@ -199,6 +199,7 @@ export function defaultSave(): SaveData {
       // 預設未洗；開打／換層由 moveTo freshDeck 洗牌（測試同 defaultSave 可比對）
       deck: [...(LEVELS[0]?.items ?? [])],
       deckKind: 'tier',
+      used: [],
     },
     clearedLevels: [],
     stats: { minionsDefeated: 0, bossesDefeated: 0, coinsEarned: 0 },
@@ -291,14 +292,16 @@ export function applyDefeat(s: SaveData, levelIdx: number, floor: number, _nextI
   const levelId = LEVELS[levelIdx].id;
   const clearedLevels = boss && !s.clearedLevels.includes(levelId) ? [...s.clearedLevels, levelId].sort((x, y) => x - y) : s.clearedLevels;
   const nextFloor = boss ? 0 : Math.min(floor + 1, FLOORS_PER_LEVEL - 1);
-  // 換層／通關 = 新一場戰鬥 → 重新洗牌（boss 層用 TIER_BOSS_POOLS）
-  const built = newBattleDeck(levelIdx, nextFloor);
+  // 換層／通關 = 新一場戰鬥 → 重新洗牌（boss 層用 TIER_BOSS_POOLS），小怪換層避開本關已出題
+  const prevUsed = boss ? [] : s.dungeon.used ?? [];
+  const built = newBattleDeck(levelIdx, nextFloor, undefined, 0, prevUsed);
   const dungeon = {
     levelIdx,
     floor: nextFloor,
     itemIdx: 0,
     deck: built.deck,
     deckKind: built.deckKind,
+    used: boss ? [] : markSeen(prevUsed, built.deck[0] ?? ''),
   };
   return {
     save: {
@@ -333,18 +336,22 @@ export function moveTo(
   opts?: { freshDeck?: boolean },
 ): SaveData {
   const sameFloor = s.dungeon.levelIdx === levelIdx && s.dungeon.floor === floor;
-  const fresh = opts?.freshDeck ?? (!sameFloor || itemIdx === 0);
+  const fresh = !sameFloor || (opts?.freshDeck ?? itemIdx === 0);
+  const resetRun = fresh && floor === 0;
+  const baseUsed = resetRun ? [] : s.dungeon.used ?? [];
   const built = fresh
-    ? newBattleDeck(levelIdx, floor)
-    : ensureDeck(levelIdx, floor, s.dungeon.deck, s.dungeon.deckKind, itemIdx);
+    ? newBattleDeck(levelIdx, floor, undefined, 0, baseUsed)
+    : ensureDeck(levelIdx, floor, s.dungeon.deck, s.dungeon.deckKind, itemIdx, undefined, baseUsed);
+  const idx = fresh ? 0 : built.itemIdx;
   return {
     ...s,
     dungeon: {
       levelIdx,
       floor,
-      itemIdx: fresh ? 0 : built.itemIdx,
+      itemIdx: idx,
       deck: built.deck,
       deckKind: built.deckKind,
+      used: markSeen(baseUsed, currentBattleTarget(built.deck, idx, [])),
     },
   };
 }

@@ -38,10 +38,54 @@ export function poolFor(levelIdx: number, kind: DeckKind): string[] {
   return LEVELS[levelIdx]?.items ?? [];
 }
 
-/** 為指定關／層建一副新牌（已洗） */
-export function newBattleDeck(levelIdx: number, floor: number, rand?: () => number, itemIdx = 0): BattleDeckState {
+/** 本關已出過嘅題（舊→新、唔重複）；出新題時移去最尾 */
+export function markSeen(used: readonly string[], item: string): string[] {
+  if (!item) return [...used];
+  return [...used.filter((x) => x !== item), item];
+}
+
+/** 未出過嘅（洗牌）排先；已出過嘅按最舊先（LRU）排後 */
+export function orderAvoiding(
+  pool: readonly string[],
+  used: readonly string[],
+  rand: () => number = Math.random,
+): string[] {
+  const usedSet = new Set(used);
+  const fresh = shuffle(
+    pool.filter((x) => !usedSet.has(x)),
+    rand,
+  );
+  const poolCounts = new Map<string, number>();
+  for (const x of pool) poolCounts.set(x, (poolCounts.get(x) ?? 0) + 1);
+  const result = [...fresh];
+  for (const x of result) poolCounts.set(x, (poolCounts.get(x) ?? 0) - 1);
+  for (const x of used) {
+    const rem = poolCounts.get(x) ?? 0;
+    if (rem > 0) {
+      result.push(x);
+      poolCounts.set(x, rem - 1);
+    }
+  }
+  for (const x of pool) {
+    const rem = poolCounts.get(x) ?? 0;
+    if (rem > 0) {
+      result.push(x);
+      poolCounts.set(x, rem - 1);
+    }
+  }
+  return result;
+}
+
+/** 為指定關／層建一副新牌（已洗，避開本關已出題） */
+export function newBattleDeck(
+  levelIdx: number,
+  floor: number,
+  rand?: () => number,
+  itemIdx = 0,
+  used: readonly string[] = [],
+): BattleDeckState {
   const deckKind = deckKindForFloor(floor);
-  const deck = shuffle(poolFor(levelIdx, deckKind), rand);
+  const deck = orderAvoiding(poolFor(levelIdx, deckKind), used, rand);
   const len = deck.length;
   return { deck, deckKind, itemIdx: len === 0 ? 0 : ((itemIdx % len) + len) % len };
 }
@@ -63,6 +107,7 @@ export function ensureDeck(
   deckKind: DeckKind | undefined,
   itemIdx: number,
   rand?: () => number,
+  used: readonly string[] = [],
 ): BattleDeckState {
   const want = deckKindForFloor(floor);
   const pool = poolFor(levelIdx, want);
@@ -74,12 +119,12 @@ export function ensureDeck(
     // 牌面必須係呢個 pool 嘅排列（唔計次序）
     [...deck].sort().join('\0') === [...pool].sort().join('\0');
 
-  if (!ok) return newBattleDeck(levelIdx, floor, rand, itemIdx);
+  if (!ok) return newBattleDeck(levelIdx, floor, rand, itemIdx, used);
 
   let idx = itemIdx;
   let d = deck!;
   if (idx >= d.length) {
-    d = shuffle(pool, rand);
+    d = orderAvoiding(pool, used, rand);
     idx = 0;
   }
   return { deck: d, deckKind: want, itemIdx: idx };
@@ -93,7 +138,8 @@ export function advanceDeck(
   deckKind: DeckKind,
   itemIdx: number,
   rand?: () => number,
+  used: readonly string[] = [],
 ): BattleDeckState {
   const next = itemIdx + 1;
-  return ensureDeck(levelIdx, floor, deck, deckKind, next, rand);
+  return ensureDeck(levelIdx, floor, deck, deckKind, next, rand, used);
 }
