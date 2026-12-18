@@ -1,0 +1,280 @@
+/* UI kit — techniques adapted from NES.css (MIT, nostalgic-css) and RPGUI (zlib, Ronen Ness); re-skinned to wood/parchment */
+
+:root {
+  --uk-ink: #2a1a10;
+  --uk-wood-dark: #5c4030;
+  --uk-wood: #8b5e3c;
+  --uk-parch-1: #f7e9c8;
+  --uk-parch-2: #e4cf9e;
+  --uk-gold: #f5c542;
+  --uk-shadow: rgba(42, 26, 16, .35);
+  --uk-green-1: #4ade80;
+  --uk-green-2: #16a34a;
+  --uk-green-edge: #14532d;
+  --uk-blue-1: #60a5fa;
+  --uk-blue-2: #2563eb;
+  --uk-blue-edge: #1e3a8a;
+  --uk-red-1: #f87171;
+  --uk-red-2: #dc2626;
+  --uk-red-edge: #7f1d1d;
+  --uk-gray-1: #fff8e7;
+  --uk-gray-2: #ead9b4;
+  --uk-gray-edge: #8b7355;
+  --uk-radius: 14px;
+}
+
+/* Buttons (NES.css bevel technique, re-skinned). NEVER touch image-based battle tray buttons. */
+.btn:not(.tray-slot):not(.btn-wood-hook) {
+  --c1: var(--uk-blue-1);
+  --c2: var(--uk-blue-2);
+  --edge: var(--uk-blue-edge);
+  position: relative;
+  border: 2px solid var(--edge);
+  border-radius: var(--uk-radius);
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  letter-spacing: .02em;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .45),
+    inset 0 -3px 0 rgba(0, 0, 0, .18),
+    0 4px 0 var(--edge),
+    0 6px 10px var(--uk-shadow);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.btn.green:not(.tray-slot):not(.btn-wood-hook) {
+  --c1: var(--uk-green-1);
+  --c2: var(--uk-green-2);
+  --edge: var(--uk-green-edge);
+}
+
+.btn.red:not(.tray-slot):not(.btn-wood-hook) {
+  --c1: var(--uk-red-1);
+  --c2: var(--uk-red-2);
+  --edge: var(--uk-red-edge);
+}
+
+.btn.gray:not(.tray-slot):not(.btn-wood-hook) {
+  --c1: var(--uk-gray-1);
+  --c2: var(--uk-gray-2);
+  --edge: var(--uk-gray-edge);
+  color: var(--uk-ink);
+  text-shadow: none;
+}
+
+.btn:not(.tray-slot):not(.btn-wood-hook):hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn:not(.tray-slot):not(.btn-wood-hook):active:not(:disabled) {
+  transform: translateY(3px);
+  opacity: 1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .3),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    0 1px 0 var(--edge),
+    0 2px 4px var(--uk-shadow);
+}
+
+.btn:not(.tray-slot):not(.btn-wood-hook):focus-visible {
+  outline: 3px solid var(--uk-gold);
+  outline-offset: 3px;
+}
+
+.btn:not(.tray-slot):not(.btn-wood-hook):disabled {
+  filter: grayscale(.4);
+  opacity: .6;
+  box-shadow: 0 2px 0 var(--edge);
+}
+
+/* Primary shell CTA (red bevel) */
+.shell-cta {
+  border: 2px solid var(--uk-red-edge);
+  border-radius: var(--uk-radius);
+  background: linear-gradient(180deg, var(--uk-red-1), var(--uk-red-2));
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .45),
+    inset 0 -3px 0 rgba(0, 0, 0, .18),
+    0 4px 0 var(--uk-red-edge),
+    0 6px 10px var(--uk-shadow);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.shell-cta:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.shell-cta:active:not(:disabled) {
+  transform: translateY(3px);
+  opacity: 1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .3),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    0 1px 0 var(--uk-red-edge),
+    0 2px 4px var(--uk-shadow);
+}
+
+.shell-cta:focus-visible {
+  outline: 3px solid var(--uk-gold);
+  outline-offset: 3px;
+}
+
+/* Profile 4-tile nav buttons: keep existing 4 gradients, add bevel + press */
+.profile-nav-btn {
+  border: 2px solid var(--uk-ink);
+  border-radius: var(--uk-radius);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .4),
+    inset 0 -3px 0 rgba(0, 0, 0, .18),
+    0 4px 0 var(--uk-ink),
+    0 6px 10px var(--uk-shadow);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.profile-nav-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.profile-nav-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  opacity: 1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(0, 0, 0, .18),
+    0 1px 0 var(--uk-ink),
+    0 2px 4px var(--uk-shadow);
+}
+
+.profile-nav-btn:focus-visible {
+  outline: 3px solid var(--uk-gold);
+  outline-offset: 3px;
+}
+
+/* Parchment utility buttons (back pill & avatar picker) */
+.shell-back,
+.shell-avatar-pick {
+  border: 2px solid var(--uk-gray-edge);
+  background: linear-gradient(180deg, var(--uk-gray-1), var(--uk-gray-2));
+  color: var(--uk-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .65),
+    inset 0 -2px 0 rgba(92, 64, 48, .14),
+    0 3px 0 var(--uk-gray-edge),
+    0 4px 8px rgba(42, 26, 16, .22);
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.shell-avatar-pick.selected {
+  border-color: #b45309;
+  background: linear-gradient(180deg, #fef3c7, #fde68a);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .75),
+    0 3px 0 #b45309,
+    0 4px 8px rgba(42, 26, 16, .25);
+}
+
+.shell-back:hover,
+.shell-avatar-pick:hover {
+  filter: brightness(1.04);
+}
+
+.shell-back:active,
+.shell-avatar-pick:active {
+  transform: translateY(2px);
+  opacity: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    0 1px 0 var(--uk-gray-edge);
+}
+
+.shell-back:focus-visible,
+.shell-avatar-pick:focus-visible {
+  outline: 3px solid var(--uk-gold);
+  outline-offset: 2px;
+}
+
+/* Panels & dialogs (RPGUI double-frame concept + parchment texture) */
+.shell-parchment,
+.evolve-card,
+.preplay-tip-card,
+.longer-boss-pick-card,
+.victory {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(90, 60, 30, .035) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--uk-parch-1), var(--uk-parch-2));
+  border: 3px solid var(--uk-wood-dark);
+  border-radius: 18px;
+  color: var(--uk-ink);
+  box-shadow:
+    inset 0 0 0 3px #f9efd6,
+    inset 0 0 0 5px rgba(92, 64, 48, .35),
+    0 6px 0 var(--uk-shadow),
+    0 12px 28px rgba(0, 0, 0, .28);
+}
+
+.overlay {
+  background: radial-gradient(circle at 50% 40%, rgba(42, 26, 16, .45), rgba(15, 23, 42, .72));
+  backdrop-filter: blur(2px);
+}
+
+.victory-title {
+  font-weight: 900;
+  font-size: 26px;
+  color: #15803d;
+  text-shadow: 0 2px 0 #fff, 0 3px 0 rgba(42, 26, 16, .25);
+  animation: uk-pop 420ms cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.victory.hearts-fail .victory-title {
+  color: #b91c1c;
+}
+
+/* Badges & reward pills (NES.css badge styling, rounded wood/parchment) */
+.reward,
+.profile-pill {
+  border: 2px solid var(--uk-wood-dark);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 0 var(--uk-shadow);
+  font-weight: 800;
+}
+
+/* Title banner (NES.css with-title inspired plaque) */
+.shell-banner {
+  border: 3px solid var(--uk-wood-dark);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 4px 0 var(--uk-shadow);
+  text-shadow: 0 2px 0 var(--uk-ink);
+  font-weight: 900;
+}
+
+.shell-levels .shell-banner {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 4px 0 var(--uk-shadow);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+@keyframes uk-pop {
+  0% { transform: scale(.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .victory-title {
+    animation: none;
+  }
+  .btn:not(.tray-slot):not(.btn-wood-hook),
+  .shell-cta,
+  .profile-nav-btn,
+  .shell-back,
+  .shell-avatar-pick {
+    transition: none;
+  }
+}
